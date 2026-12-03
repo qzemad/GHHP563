@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lecture 10: Managing stress (Health Psychology) (student copy)</title>
+
+<style id="deck-engine-css">
+/* ==========================================================================
+   lecture-deck engine CSS. Theme tokens come from theme.css (see
+   references/design.md). Never hard-code colours here; use var(--token).
+   Canvas: fixed 1600x900 stage, scaled to fit any screen.
+   ========================================================================== */
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ---------- stage ---------- */
+#viewport{position:fixed;inset:0;background:var(--bg);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden}
+#stage.bg-grid::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--faint) 1px,transparent 1px),linear-gradient(90deg,var(--faint) 1px,transparent 1px);
+  background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 75%)}
+.slide{position:absolute;inset:0;padding:72px 104px 130px;display:none;flex-direction:column;gap:28px;transition:transform .45s cubic-bezier(.3,.8,.2,1)}
+.slide.active{display:flex}
+.slide.center{justify-content:center}
+.slide aside.notes{display:none!important}
+
+/* ---------- chrome ---------- */
+#sectionLabel{position:absolute;top:30px;left:104px;font-size:20px;color:var(--muted);z-index:5}
+#slideNum{position:absolute;top:30px;right:104px;font-size:20px;color:var(--muted);font-variant-numeric:tabular-nums;z-index:5}
+#hud{position:absolute;top:26px;right:200px;font-size:18px;color:var(--muted);font-variant-numeric:tabular-nums;display:none;z-index:5;border:1px solid var(--line);padding:4px 12px;border-radius:20px}
+#hud.on{display:block}
+.ahead{color:var(--cat3)} .behind{color:var(--cat1)}
+#progress{position:absolute;left:0;right:0;bottom:22px;height:80px;z-index:5;cursor:pointer}
+#progress svg{width:100%;height:100%;overflow:visible}
+#progBase{fill:none;stroke:var(--line);stroke-width:2}
+#progDone{fill:none;stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 6px var(--accent))}
+#progDot{fill:var(--accent)}
+#progDot.beat{animation:beat .6s ease-out}
+@keyframes beat{0%{r:6}30%{r:14}100%{r:6}}
+
+/* ---------- type ---------- */
+h1,h2,h3{font-family:var(--display);font-weight:var(--display-weight,400);margin:0;line-height:1.08;letter-spacing:-.005em}
+h1{font-size:132px}
+h2{font-size:62px;max-width:1300px}
+h3{font-size:36px;line-height:1.15}
+p,li{font-size:29px;line-height:1.42;margin:0;max-width:1250px}
+.lead{font-size:36px;line-height:1.35;max-width:1200px}
+.small,.small li{font-size:22px;line-height:1.4}
+.muted{color:var(--muted)}
+.cite{font-size:19px;color:var(--muted)}
+.accent{color:var(--accent)} .c1{color:var(--cat1)} .c2{color:var(--cat2)} .c3{color:var(--cat3)} .c4{color:var(--cat4)}
+.q{font-family:var(--display);font-size:46px;line-height:1.22;max-width:1250px}
+.q .who{display:block;font-family:var(--body);font-size:22px;color:var(--muted);margin-top:18px}
+ul.clean{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+ul.clean li{padding-left:30px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:2px;background:var(--muted)}
+.big-number{font-family:var(--display);font-size:120px;line-height:1}
+.tag{display:inline-block;font-size:18px;padding:3px 12px;border:1px solid var(--line);border-radius:14px;color:var(--muted);margin-right:6px}
+kbd{font-family:var(--body);border:1px solid var(--line);border-radius:4px;padding:1px 8px;font-size:.9em}
+
+/* ---------- layout ---------- */
+.row{display:flex;gap:40px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.fill{flex:1;min-height:0}
+.push{margin-top:auto}
+.panel{border-top:2px solid var(--line);padding-top:18px}
+.panel.c1{border-color:var(--cat1)} .panel.c2{border-color:var(--cat2)} .panel.c3{border-color:var(--cat3)} .panel.c4{border-color:var(--cat4)} .panel.accent{border-color:var(--accent)}
+.panel.c1,.panel.c2,.panel.c3,.panel.c4,.panel.accent{color:var(--ink)}
+.panel h3{margin-bottom:10px}
+
+/* ---------- images ---------- */
+.fig{margin:0;display:flex;flex-direction:column;gap:6px;min-height:0}
+.fig img{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:4px;display:block;background:var(--bg2)}
+.fig figcaption{font-size:14px;line-height:1.3;color:var(--muted)}
+.thumb{width:92px;height:92px;object-fit:cover;border-radius:4px;float:right;margin:0 0 8px 14px}
+
+/* ---------- fragments ---------- */
+.frag{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+.frag.shown{opacity:1;transform:none}
+
+/* ---------- buttons ---------- */
+.btn{background:transparent;border:1.5px solid var(--line);border-radius:30px;padding:10px 22px;font-size:22px;cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ---------- widget: flip cards ---------- */
+.flip{perspective:1400px;cursor:pointer;min-height:280px}
+.flip .inner{position:relative;width:100%;height:100%;min-height:280px;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.open .inner{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--line);border-radius:6px;padding:26px;display:flex;flex-direction:column;gap:8px;overflow:hidden;background:var(--bg2)}
+.flip .back{transform:rotateY(180deg);background:var(--bg3)}
+.flip h3{font-size:32px} .flip p{font-size:22px}
+.flip .hint{margin-top:auto;font-size:17px;color:var(--muted)}
+.flip .card-img{width:calc(100% + 52px);margin:-26px -26px 6px;height:210px;min-height:210px;object-fit:cover;border-radius:5px 5px 0 0;display:block}
+.flip .credit{font-size:12px;color:var(--muted);opacity:.85}
+
+/* ---------- widget: click-to-reveal ([data-toggle]) ---------- */
+[data-toggle]{cursor:pointer}
+[data-toggle] .when-open{display:none}
+[data-toggle].open .when-open{display:revert}
+[data-toggle].open .when-closed{display:none}
+.card{border:1.5px solid var(--line);border-radius:6px;padding:14px 18px;background:var(--bg2);text-align:left;display:flex;flex-direction:column;gap:6px}
+.card.open{background:var(--bg3)}
+.card .val{font-family:var(--display);font-size:40px;line-height:1.1}
+.pick{border:1.5px solid var(--line);background:transparent;border-radius:6px;padding:12px 16px;font-size:22px;text-align:left}
+.pick.open{background:var(--bg3);border-color:var(--accent)}
+.quiz-item{border-bottom:1px solid var(--faint);padding:10px 0;display:grid;grid-template-columns:1fr 400px;gap:20px;align-items:center;font-size:24px}
+.quiz-item .btn{justify-self:end;min-width:140px;min-height:48px}
+.quiz-item .when-open{font-family:var(--display);font-size:26px;white-space:nowrap}
+
+/* ---------- widget: tabs / timeline / dial ---------- */
+[data-tab]{cursor:pointer}
+[data-pane][hidden]{display:none!important}
+.timeline{position:relative;display:flex;justify-content:space-between;align-items:flex-end;height:110px}
+.timeline::before{content:"";position:absolute;left:0;right:0;bottom:22px;height:2px;background:var(--line)}
+.timeline [data-tab]{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;min-width:80px}
+.timeline [data-tab] .d{width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--muted);transition:all .25s;position:relative;z-index:1;margin-bottom:13px}
+.timeline [data-tab] .y{font-size:16px;color:var(--muted);text-align:center;line-height:1.2}
+.timeline [data-tab].on .d{background:var(--accent);border-color:var(--accent);transform:scale(1.35)}
+.timeline [data-tab].on .y{color:var(--ink)}
+.dial{display:flex;align-items:center;gap:16px;font-size:20px;color:var(--muted)}
+.dial .track{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--cat3),var(--cat4));position:relative;max-width:520px}
+.dial .knob{position:absolute;top:50%;left:var(--dial,50%);width:26px;height:26px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);transition:left .6s cubic-bezier(.3,.8,.2,1);box-shadow:0 0 0 5px var(--bg)}
+svg [data-tab]{transition:opacity .25s}
+[data-tabs].has-sel svg [data-tab]:not(.on){opacity:.3}
+
+/* ---------- widget: stepper (reveal rows one by one) ---------- */
+[data-stepper] [data-step-item]{transition:filter .4s,opacity .4s}
+[data-stepper] [data-step-item].hid{filter:blur(9px);opacity:.45}
+.rank-row{display:grid;grid-template-columns:44px 380px 1fr 150px;gap:16px;align-items:center;font-size:22px;padding:3px 0;border-bottom:1px solid var(--faint)}
+.rank-row .rk{font-family:var(--display);font-size:26px;color:var(--muted)}
+.rank-row .bt{height:18px;background:var(--muted);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1),background .4s}
+.rank-row:not(.hid) .bt{width:var(--w)}
+.rank-row .vl{text-align:right;font-variant-numeric:tabular-nums}
+.mark-on .rank-row.flag .bt{background:var(--accent)}
+.mark-on .rank-row.flag .nm{color:var(--accent)}
+
+/* ---------- widget: sort into categories ---------- */
+.sort-item{border:1.5px solid var(--line);border-radius:30px;padding:10px 20px;font-size:22px;background:transparent;cursor:pointer;transition:all .25s}
+.sort-item[data-c="1"]{border-color:var(--cat1);background:var(--cat1-t)}
+.sort-item[data-c="2"]{border-color:var(--cat2);background:var(--cat2-t)}
+.sort-item[data-c="3"]{border-color:var(--cat3);background:var(--cat3-t)}
+.sort-item[data-c="4"]{border-color:var(--cat4);background:var(--cat4-t)}
+
+/* ---------- widget: bars, counters, countdown ---------- */
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:grid;grid-template-columns:220px 1fr 110px;align-items:center;gap:18px;font-size:22px}
+.bar-track{height:26px;position:relative;border-left:1.5px solid var(--line)}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cat3);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar-val{font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s .8s}
+.bars.revealed .bar-val{opacity:1}
+.count{font-family:var(--display);font-size:88px;line-height:1;font-variant-numeric:tabular-nums}
+[data-countdown] [data-cd-display]{font-family:var(--display);font-size:160px;line-height:1;font-variant-numeric:tabular-nums}
+[data-countdown].done [data-cd-display]{color:var(--cat1)}
+
+/* ---------- widget: continuum slider ---------- */
+.continuum{position:relative;height:120px;margin:40px 0 0}
+.continuum .line{position:absolute;left:0;right:0;top:50px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--cat1),var(--cat2),var(--cat3))}
+.continuum input{position:absolute;left:0;right:0;top:34px;width:100%;appearance:none;-webkit-appearance:none;background:transparent;height:42px;margin:0}
+.continuum input::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);cursor:grab}
+.continuum input::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);cursor:grab}
+.continuum .ends{position:absolute;left:0;right:0;top:92px;display:flex;justify-content:space-between;font-size:22px;color:var(--muted)}
+
+/* ---------- presenting tools (inside the stage) ---------- */
+#ink{position:absolute;left:0;top:0;width:1600px;height:900px;z-index:20;pointer-events:none}
+body.tool-pen #ink{pointer-events:auto;cursor:crosshair}
+#laser{position:absolute;z-index:30;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;display:none;
+  background:radial-gradient(circle,#fff 0 16%,var(--laser,#ff2a2a) 30%,rgba(255,42,42,0) 72%);box-shadow:0 0 20px 7px var(--laser-glow,rgba(255,40,40,.55))}
+#spot{position:absolute;inset:0;z-index:25;pointer-events:none;display:none}
+mark.hl{background:var(--hl,rgba(255,214,0,.55));color:inherit;border-radius:3px;padding:0 .06em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+body.tool-hl #stage .slide{cursor:text;user-select:none;-webkit-user-select:none}
+body.tool-zoom #stage .slide{cursor:zoom-in}
+body.tool-laser #stage,body.tool-spot #stage{cursor:none}
+body.hide-cursor,body.hide-cursor *{cursor:none!important}
+#toolBadge{position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:6;font-size:17px;padding:4px 14px;border-radius:20px;background:var(--bg3);color:var(--ink);border:1px solid var(--line);display:none}
+#toolBadge.on{display:block}
+
+/* ---------- overlays ---------- */
+.overlay{position:fixed;inset:0;z-index:50;display:none;background:var(--bg);color:var(--ink)}
+.overlay.on{display:block}
+#overview{overflow:auto;padding:40px}
+#overview .ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#overview button{text-align:left;border:1px solid var(--line);background:var(--bg2);padding:12px 14px;border-radius:6px;cursor:pointer;font-size:15px;min-height:84px}
+#overview button .n{color:var(--muted);font-size:13px;display:block}
+#overview button.cur{border-color:var(--accent)}
+#overview h4{font-family:var(--display);font-weight:400;font-size:24px;margin:26px 0 10px}
+#blank{background:#000}
+#whiteout{background:#fff}
+#help{padding:44px 60px;font-size:18px;overflow:auto}
+#help h2{font-size:44px;margin-bottom:6px}
+#help .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 60px}
+#help table{border-collapse:collapse;margin-top:10px;width:100%}
+#help td{padding:6px 18px 6px 0;border-bottom:1px solid var(--faint);vertical-align:top}
+#timerBox{position:fixed;z-index:40;right:28px;top:84px;display:none;background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;padding:14px 18px;min-width:230px;color:var(--ink)}
+#timerBox.on{display:block}
+#timerBox .t{font-family:var(--display);font-size:56px;font-variant-numeric:tabular-nums;line-height:1}
+#timerBox .row{gap:8px;margin-top:10px;flex-wrap:wrap}
+#timerBox .btn{font-size:15px;padding:5px 12px}
+#timerBox.done .t{color:var(--cat1);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.3}}
+#toast{position:fixed;left:50%;bottom:calc(60px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 18px;font-size:16px;max-width:680px;display:none;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#toast.on{display:block}
+#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--muted);z-index:6;opacity:.8;transition:opacity 1s;pointer-events:none}
+
+/* ---------- presenter view (#presenter) ---------- */
+#pv{display:none}
+body.presenter{background:#111820;color:#e8eef4}
+body.presenter #pv{display:grid;position:fixed;inset:0;grid-template-columns:minmax(0,var(--pvL,1.6fr)) 10px minmax(200px,1fr);grid-template-rows:auto minmax(0,1fr) auto 10px minmax(0,var(--pvN,.85fr));gap:6px 6px;padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));font-family:var(--body)}
+body.presenter #viewport{position:relative;inset:auto;grid-column:1;grid-row:2 / span 2;border-radius:8px;outline:1px solid rgba(255,255,255,.14);min-height:0}
+#pvBar{grid-column:1 / -1;grid-row:1;display:flex;align-items:center;gap:22px;font-size:16px;flex-wrap:wrap}
+#pvBar .big{font-size:30px;font-variant-numeric:tabular-nums;font-weight:700;line-height:1.1}
+#pvBar .lbl{font-size:12px;opacity:.6;display:block}
+#pvBar .sp{flex:1}
+/* presenter chrome buttons only: never style buttons inside the live slide (#viewport) */
+#pvBar button,#pvTools button,#pvNotesBar button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#e8eef4;border-radius:6px;padding:6px 12px;font-size:14px;cursor:pointer}
+#pvBar button:hover,#pvTools button:hover,#pvNotesBar button:hover{background:rgba(255,255,255,.14)}
+#pvTools button.on{background:#e8eef4;color:#111820}
+#pvTools kbd{border-color:currentColor;opacity:.7}
+/* what the audience sees when blanked, shown over the presenter's live slide */
+#pvScreen{display:none;position:absolute;inset:0;z-index:40;align-items:center;justify-content:center;font:600 22px/1.3 var(--body);pointer-events:none}
+#pvScreen.black{display:flex;background:rgba(0,0,0,.72);color:#fff}
+#pvScreen.white{display:flex;background:rgba(255,255,255,.8);color:#111}
+#pvNextWrap{grid-column:3;grid-row:2;display:flex;flex-direction:column;gap:6px;min-height:0}
+#pvNextLbl{font-size:14px;opacity:.8}
+#pvNext{position:relative;flex:1;min-height:0;border-radius:8px;overflow:hidden;outline:1px solid rgba(255,255,255,.14);background:var(--bg)}
+#pvNextStage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;background:var(--bg);color:var(--ink);overflow:hidden;pointer-events:none}
+#pvNextStage .slide{display:flex}
+#pvNextStage .frag{opacity:1;transform:none}
+#pvTools{grid-column:3;grid-row:3;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+#pvNotesWrap{grid-column:1 / -1;grid-row:5;display:flex;flex-direction:column;min-height:0;background:rgba(255,255,255,.04);border-radius:8px;border:1px solid rgba(255,255,255,.1)}
+#pvNotesBar{display:flex;gap:8px;align-items:center;padding:8px 12px;font-size:13px;opacity:.9;border-bottom:1px solid rgba(255,255,255,.08)}
+#pvNotes{overflow:auto;padding:12px 18px;font-size:var(--notes-size,20px);line-height:1.5}
+#pvNotes p,#pvNotes li{font-size:inherit;max-width:none;margin:0 0 .45em}
+#pvNotes ul,#pvNotes ol{margin:0 0 .5em;padding-left:1.2em}
+#pvNotes .none{opacity:.5}
+body.presenter #hint{display:none}
+body.presenter #timerBox{top:auto;bottom:24px;right:24px}
+/* drag bars between the panels (presenter layout is remembered per browser) */
+.pvSplit{display:none;border-radius:4px;position:relative;touch-action:none;outline:none}
+body.presenter .pvSplit{display:block}
+#pvVSplit{grid-column:2;grid-row:2 / span 2;cursor:col-resize}
+#pvHSplit{grid-column:1 / -1;grid-row:4;cursor:row-resize}
+.pvSplit::after{content:"";position:absolute;background:rgba(255,255,255,.22);border-radius:3px;transition:background .15s}
+#pvVSplit::after{left:3px;right:3px;top:50%;height:56px;margin-top:-28px}
+#pvHSplit::after{top:3px;bottom:3px;left:50%;width:56px;margin-left:-28px}
+.pvSplit:hover,.pvSplit.drag,.pvSplit:focus-visible{background:rgba(255,255,255,.08)}
+.pvSplit:hover::after,.pvSplit.drag::after,.pvSplit:focus-visible::after{background:#7fb8ff}
+body.pv-dragging,body.pv-dragging *{user-select:none!important}
+body.pv-dragging #viewport,body.pv-dragging #pvNext{pointer-events:none}
+@media (max-width:900px){
+  body.presenter #pv{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr)}
+  body.presenter #viewport{grid-column:1;grid-row:2}
+  body.presenter .pvSplit{display:none}
+  #pvNextWrap{display:none}
+  #pvTools{grid-column:1;grid-row:3}
+  #pvNotesWrap{grid-column:1;grid-row:4}
+}
+
+/* ---------- edit mode (Shift+E) ---------- */
+#edBar{display:none}
+body.editing #edBar{display:flex;position:fixed;left:0;right:0;top:0;z-index:70;height:52px;box-sizing:border-box;align-items:center;gap:8px;padding:0 12px;background:#1b2530;color:#e8eef4;font:15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+#edBar b{font-weight:700;margin-right:4px;color:#ffd166}
+#edBar .sp{flex:1}
+#edBar #edWhich{min-width:150px;text-align:center;font-variant-numeric:tabular-nums}
+#edBar #edStatus{opacity:.75;font-size:13px}
+#edBar button,#edSave button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);color:#e8eef4;border-radius:6px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+#edBar button:hover:not(:disabled),#edSave button:hover{background:rgba(255,255,255,.16)}
+#edBar button:disabled{opacity:.4;cursor:default}
+#edBar button.pri,#edSave button.pri{background:#ffd166;color:#1b2530;border-color:#ffd166;font-weight:700}
+#edSave button.warn{border-color:#ff8a80;color:#ffb4ab}
+body.editing:not(.presenter) #viewport{top:52px;bottom:190px}
+body.editing.presenter #pv{padding-top:62px}
+body.editing #hint,body.editing #hud{display:none}
+#edNotesWrap{display:none}
+body.editing:not(.presenter) #edNotesWrap{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;height:190px;z-index:60;background:#1b2530;color:#e8eef4;font-family:var(--body)}
+#edNotesWrap .lbl{font-size:13px;opacity:.75;padding:8px 16px 4px}
+#edNotes{flex:1;overflow:auto;padding:4px 16px 12px;font-size:17px;line-height:1.5;outline:none}
+#edNotes p,#edNotes li{font-size:inherit;max-width:none;margin:0 0 .4em}
+#edNotes ul,#edNotes ol{margin:0 0 .5em;padding-left:1.2em}
+#edNotes:empty::before,#pvNotes[contenteditable]:empty::before{content:"Type speaker notes here";opacity:.45}
+body.editing #pvNotes{outline:2px solid rgba(255,209,102,.5);outline-offset:-2px;border-radius:6px}
+body.editing #stage .slide.active{cursor:text;outline:none}
+body.editing #stage .slide.active :is(h1,h2,h3,h4,p,li,td,th,figcaption,blockquote,.tag,button,.pick,.card,.lead,span):hover{outline:1px dashed color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:3px}
+body.editing #stage .frag{opacity:1!important;transform:none!important}
+body.editing #stage [data-step-item].hid{filter:none!important;opacity:1!important}
+body.editing #stage [data-toggle] .when-open{display:revert}
+body.editing #stage .flip.ed-open .inner{transform:rotateY(180deg)}
+#stage.ed-hidden::after,#stage.ed-deleted::after{position:absolute;top:16px;right:16px;z-index:30;font:700 20px/1 system-ui,sans-serif;padding:10px 16px;border-radius:6px;pointer-events:none}
+#stage.ed-hidden::after{content:"Hidden: skipped when presenting";background:#ffd166;color:#1b2530}
+#stage.ed-deleted::after{content:"Deleted: removed when you save";background:#d64545;color:#fff}
+#overview button.skip{opacity:.55;border-style:dashed}
+#edSave{background:rgba(10,15,20,.72);z-index:80}
+#edSave .box{max-width:720px;margin:8vh auto 0;background:#1b2530;color:#e8eef4;border-radius:10px;padding:26px 30px;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#edSave h2{font:700 26px/1.2 system-ui,sans-serif;margin:0 0 6px;color:#fff}
+#edSave p{max-width:none;font-size:15px;margin:0 0 12px}
+#edSave .note{opacity:.8}
+#edSave .acts{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+#edSave .act{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:center}
+#edSave .act span{font-size:14px;opacity:.8}
+#edSave button.lnk{background:none;border:0;padding:0;color:#7fb8ff;text-decoration:underline;font-size:14px}
+#edSave #edMsg{min-height:1.4em;color:#ffd166}
+
+/* ---------- optional motion helpers for a title slide ---------- */
+.draw path{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:3000;stroke-dashoffset:3000}
+.slide.active .draw path{animation:draw 2.8s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.rise{opacity:0}
+.slide.active .rise{animation:rise 1s var(--delay,1.6s) ease-out forwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#pvNextStage .rise{opacity:1}
+#pvNextStage .draw path{stroke-dashoffset:0}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
+  .draw path{stroke-dashoffset:0}.rise{opacity:1}
+}
+
+/* ==========================================================================
+   Reader mode (phones, small tablets, ?view=reader). engine.js adds
+   body.reader, maps every element's font size to a phone scale and stacks
+   wide grids/rows; these rules handle the known components.
+   ========================================================================== */
+#mnav{display:none}
+body.reader{overflow-x:hidden;overflow-y:auto;height:auto}
+.reader #viewport{position:static;overflow:visible;min-height:100vh}
+.reader #stage{position:relative;left:auto;top:auto;width:100%;max-width:760px;height:auto;min-height:100vh;min-height:100dvh;margin:0 auto;
+  transform:none!important;overflow:visible;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+.reader #stage.bg-grid::before{display:none}
+.reader .slide{position:relative;inset:auto;padding:10px 16px 28px;gap:16px;transition:none;transform:none!important}
+.reader .slide.center{justify-content:flex-start;padding-top:28px}
+.reader #sectionLabel{position:static;display:block;padding:14px 16px 0;font-size:13px;min-height:14px}
+.reader #slideNum,.reader #progress,.reader #hud,.reader #toolBadge,.reader #ink,.reader #laser,.reader #spot,.reader #hint{display:none!important}
+.reader .frag{opacity:1;transform:none}
+.reader .rise{opacity:1;animation:none!important}
+.reader h1,.reader h2,.reader h3,.reader p,.reader li,.reader .lead,.reader .q{max-width:none}
+.reader .slide [style*="width"]:not(.bar-fill):not(.knob):not(.thumb){width:auto!important;max-width:100%!important}
+.reader .slide [style*="height"]:not(.bar-track):not(.thumb):not(.bt){height:auto!important}
+.reader .slide [style*="float"]:not(.thumb){float:none!important}
+.reader .grid2,.reader .grid3{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+.reader .grid4{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.reader .grid4:has(.flip){grid-template-columns:minmax(0,1fr)!important}
+.reader .row{flex-direction:column;gap:14px!important;align-items:stretch!important}
+.reader .row:has(> button,> .btn,> .tag,> .sort-item,> .pick){flex-direction:row;flex-wrap:wrap;align-items:center!important;gap:8px!important}
+.reader .fill{flex:none}
+.reader .fig{width:100%!important;height:auto!important;max-width:560px;margin:0!important;flex:none!important}
+.reader .fig img{flex:none;width:auto;max-width:100%;height:auto;max-height:280px;align-self:flex-start;object-fit:contain}
+.reader .fig figcaption{max-width:100%}
+.reader .thumb{width:64px!important;height:64px!important}
+.reader .slide svg{max-width:100%;height:auto}
+.reader .slide svg.draw{position:static!important;width:100%!important;height:auto!important}
+.reader .panel{padding-top:12px}
+.reader ul.clean{gap:10px}
+.reader ul.clean li{padding-left:20px}
+.reader ul.clean li::before{width:10px}
+.reader .btn{padding:8px 16px;min-height:40px}
+.reader .timeline{overflow-x:auto;justify-content:flex-start;gap:2px;height:auto;padding:4px 0;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.reader .timeline::before{display:none}
+.reader .timeline [data-tab]{min-width:68px;flex:none;gap:6px}
+.reader .timeline [data-tab] .d{margin-bottom:4px}
+.reader .dial .track{max-width:none}
+.reader .flip{min-height:0}
+.reader .flip .inner{display:grid;min-height:0;height:auto}
+.reader .flip .face{position:relative;inset:auto;grid-area:1/1;padding:18px}
+.reader .flip .card-img{width:calc(100% + 36px);margin:-18px -18px 6px;height:170px;min-height:170px}
+.reader .card{padding:10px 12px}
+.reader .quiz-item{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+.reader .quiz-item .btn{justify-self:start;min-width:0}
+.reader .quiz-item .when-open{white-space:normal}
+.reader .rank-row{grid-template-columns:26px minmax(0,1fr) auto!important;gap:4px 8px}
+.reader .rank-row > div{order:1;grid-column:2 / -1}
+.reader .bar-row{grid-template-columns:minmax(72px,34%) minmax(0,1fr) auto!important;gap:8px!important}
+.reader .bar-track{height:16px!important}
+.reader .continuum{margin-top:16px}
+.reader #overview{padding:16px 16px calc(90px + env(safe-area-inset-bottom,0px))}
+.reader #overview .ovgrid{grid-template-columns:minmax(0,1fr)}
+.reader #overview button{min-height:0;font-size:15px}
+.reader #help{padding:20px 16px}
+.reader #help .cols{grid-template-columns:1fr}
+.reader #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 32px)}
+.reader #timerBox{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));right:12px}
+.reader #mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:10px;align-items:center;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-top:1px solid var(--line);color:var(--ink);font-family:var(--body)}
+#mnav button{flex:none;min-width:52px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+#mnav button:disabled{opacity:.35}
+#mnav .mid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px;background:transparent;border-color:transparent}
+#mnav .mid .num{font-variant-numeric:tabular-nums;font-weight:700}
+#mnav .mid .sec{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#mnav .bar{position:absolute;left:0;top:-1px;height:3px;background:var(--accent);transition:width .3s}
+
+/* ---------- live board ([data-board]): the lecturer types while the class answers ---------- */
+.board{min-height:120px;border:2px dashed var(--line);border-radius:10px;padding:14px 18px;font-size:26px;line-height:1.4;background:color-mix(in srgb,var(--bg2) 70%,transparent);outline:none;overflow:auto;cursor:text}
+.board:focus{border-color:var(--accent);border-style:solid}
+.board:empty::before{content:attr(data-placeholder);color:var(--muted);font-style:italic}
+.board p,.board li,.board div{font-size:inherit;max-width:none;margin:0 0 .3em}
+.board ul{margin:0;padding-left:1.1em}
+
+/* presenter: collapse the tool buttons to give the slides more room */
+#pvToolsToggle{opacity:.85}
+body.pv-tools-collapsed #pvTools > button:not(#pvToolsToggle){display:none}
+body.pv-tools-collapsed #pvTools{gap:0}
+
+</style>
+<style id="deck-theme-css">
+/* Example theme: "cyanotype anatomy" (Health Psychology, Lecture 1).
+   Copy this file and change EVERY value for a new deck: the palette and type
+   should come from the subject (see references/design.md).
+   Required tokens: --bg --bg2 --bg3 --ink --muted --faint --line --accent
+   --cat1..--cat4 and their tints --cat1-t..--cat4-t, --display --body.
+   Optional: --pen (pen colour), --hl (highlighter), --laser, --display-weight. */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Young+Serif&display=swap");
+:root{
+  --display:"Young Serif","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Verdana,system-ui,sans-serif;
+  --hl:rgba(255,214,0,.55); --pen:#ff4d4d;
+}
+/* dark (default for projection) */
+:root,:root[data-theme="dark"]{
+  --bg:#0F2A4A; --bg2:#15365C; --bg3:#1C4470;
+  --ink:#EAF1F8; --muted:#A3B9D0; --faint:rgba(220,232,245,.16); --line:rgba(220,232,245,.28);
+  --accent:#EF6A6F;
+  --cat1:#EF6A6F; --cat2:#EDB23A; --cat3:#7CCBB6; --cat4:#B7B2E0;
+  --cat1-t:rgba(239,106,111,.16); --cat2-t:rgba(237,178,58,.16); --cat3-t:rgba(124,203,182,.16); --cat4-t:rgba(183,178,224,.16);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#F1F5F9; --bg2:#E3EBF3; --bg3:#D3E0EC;
+    --ink:#0F2A4A; --muted:#4A6582; --faint:rgba(15,42,74,.12); --line:rgba(15,42,74,.26);
+    --accent:#B8323B;
+    --cat1:#B8323B; --cat2:#9A6500; --cat3:#1C7A65; --cat4:#4F4A86;
+    --cat1-t:rgba(184,50,59,.12); --cat2-t:rgba(154,101,0,.12); --cat3-t:rgba(28,122,101,.12); --cat4-t:rgba(79,74,134,.12);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#F1F5F9; --bg2:#E3EBF3; --bg3:#D3E0EC;
+  --ink:#0F2A4A; --muted:#4A6582; --faint:rgba(15,42,74,.12); --line:rgba(15,42,74,.26);
+  --accent:#B8323B;
+  --cat1:#B8323B; --cat2:#9A6500; --cat3:#1C7A65; --cat4:#4F4A86;
+  --cat1-t:rgba(184,50,59,.12); --cat2-t:rgba(154,101,0,.12); --cat3-t:rgba(28,122,101,.12); --cat4-t:rgba(79,74,134,.12);
+}
+
+/* ---- Lecture 4 additions ---- */
+.icons{display:grid;grid-template-columns:repeat(20,24px);gap:7px}
+.icons i{display:block;width:24px;height:24px;border-radius:50%;background:var(--faint);border:1.5px solid var(--line)}
+.icons i.fp{background:var(--cat2);border-color:var(--cat2)}
+.icons i.ca{background:var(--cat1);border-color:var(--cat1)}
+.legend{display:flex;gap:26px;font-size:20px;color:var(--muted);margin-top:12px}
+.legend b{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;vertical-align:-2px}
+.reader .icons{grid-template-columns:repeat(10,18px);gap:5px}
+.reader .icons i{width:18px;height:18px}
+.reader .legend{flex-wrap:wrap;gap:10px;font-size:14px}
+.ask{border-left:4px solid var(--accent);padding:6px 0 6px 18px}
+.ask p{font-size:30px}
+
+/* ---- section dividers ---- */
+.divider{justify-content:center}
+.divider .secnum{font-family:var(--display);font-size:30px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.divider h1{font-size:150px;line-height:1;margin-top:10px}
+.divider .bar{width:220px;height:8px;border-radius:4px;margin:30px 0 26px}
+.divider .why{font-size:38px;line-height:1.35;max-width:1250px}
+.reader .divider h1{font-size:40px}
+.reader .divider .bar{width:100px;height:5px;margin:12px 0}
+.examtag{display:inline-block;font-size:22px;padding:6px 16px;border-radius:20px;background:var(--accent);color:var(--bg);font-weight:700;letter-spacing:.02em}
+.step{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}
+.step .n{font-family:var(--display);font-size:40px;line-height:1;color:var(--accent)}
+.reader .divider h1{font-size:34px!important;overflow-wrap:anywhere}
+.reader .divider .why{font-size:17px!important}
+
+/* ---- Lecture 5 additions ---- */
+.arrow{font-size:46px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.tight p.small{line-height:1.35}
+.quiz-item{font-size:24px}
+.reader .arrow{transform:rotate(90deg);font-size:28px}
+.tight .quiz-item{padding:3px 0}
+.tight .quiz-item .btn{min-height:40px}
+/* model diagrams: full size on the stage; on phones keep text readable and scroll sideways */
+.diagram{flex:none}
+.reader .slide .diagram{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.reader .slide .diagram svg{width:780px!important;max-width:none!important;height:auto!important}
+.reader .slide .diagram svg[viewBox="0 0 700 470"]{width:520px!important}
+.diagram svg{max-width:100%;height:auto;display:block}
+.slide h2.h2s{font-size:50px;max-width:none}
+
+/* ---- Lecture 6 additions ---- */
+.tbl{border-collapse:collapse;width:100%;font-size:21px;line-height:1.3}
+.tbl th{text-align:left;font-family:var(--display);font-weight:400;font-size:22px;color:var(--muted);border-bottom:2px solid var(--line);padding:6px 12px}
+.tbl td{border-bottom:1px solid var(--faint);padding:5px 12px;vertical-align:top}
+.tbl td:first-child{white-space:nowrap}
+.reader .tbl{font-size:13px!important}
+.reader .tbl th{font-size:13px!important}
+.reader .tbl td:first-child{white-space:normal}
+.optvid{border:2px dashed var(--line);border-radius:12px;padding:12px 18px}
+.optvid .vtag{display:inline-block;font-size:17px;padding:3px 12px;border-radius:14px;border:1.5px solid var(--muted);color:var(--muted);letter-spacing:.03em;margin-right:8px;vertical-align:2px}
+.optvid .btn{margin-top:6px}
+.reader .optvid .vtag{font-size:11px!important}
+.reader .slide .diagram svg[viewBox="0 0 700 330"]{width:340px!important}
+/* click-to-enlarge photos (data-toggle adds .open; synced to the projector, undone by Back or a second click) */
+.zoomfig{cursor:zoom-in}
+.zoomfig .zhint{opacity:.8}
+.slide .zoomfig.open{position:absolute;left:104px;right:104px;top:60px;bottom:110px;width:auto!important;height:auto!important;float:none!important;margin:0!important;z-index:40;background:var(--bg);padding:14px;border:1.5px solid var(--line);border-radius:10px;cursor:zoom-out;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.slide .zoomfig.open img{object-fit:contain}
+.slide .zoomfig.open figcaption{font-size:18px}
+.slide .zoomfig.open .zhint{display:none}
+.reader .zoomfig .zhint{display:none}
+.reader .slide .zoomfig.open{position:static;padding:0;border:0;box-shadow:none}
+
+/* realistic anatomy pictures on a white card */
+.fig.anat img{object-fit:contain;background:#fff;border-radius:8px}
+.slide .zoomfig.open.anat{background:#fff}
+.slide .zoomfig.open.anat figcaption{color:#333}
+.reader .fig.anat{max-width:none}
+.reader .fig.anat img{max-height:none;width:100%}
+
+/* ---- class test (Lecture 8) ---- */
+.slide.test .mcq ol{margin:18px 0 0;padding-left:46px}
+.slide.test .mcq li{font-size:30px!important;line-height:1.3!important;margin:0 0 22px!important}
+.slide.test .mcq .opts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:4px 48px;font-size:26px;color:var(--muted);margin-top:6px}
+.slide.test .mcq .opts.o2{grid-template-columns:repeat(2,auto)}
+.slide.test .tnext{font-size:22px;color:var(--muted);margin-top:auto}
+#timerBox .btn[data-timer-set="15"]{font-weight:700}
+.reader .slide.test .mcq ol{padding-left:24px}
+.reader .slide.test .mcq li{font-size:17px!important;margin:0 0 14px!important}
+.reader .slide.test .mcq .opts,.reader .slide.test .mcq .opts.o2{grid-template-columns:1fr;font-size:15px}
+.reader .slide.test .tnext{font-size:14px}
+.key p{font-size:22px;margin:0;line-height:1.35}
+.key strong{color:var(--accent)}
+.key{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:12px 40px}
+.key p{font-size:24px}
+.reader .key{display:block}
+.reader .key p{font-size:16px!important;margin:0 0 10px}
+.slide h2.h2s{font-size:44px}
+.dg svg{width:100%;height:auto;display:block}
+.slide.test .mcq li{font-size:27px!important;margin:0 0 16px!important;line-height:1.25!important}
+.slide.test .mcq .opts{font-size:23px;gap:2px 40px;margin-top:4px}
+#timerBox{top:10px;padding:8px 12px}
+#timerBox .t{font-size:40px}
+#timerBox .row{margin-top:6px;gap:6px}
+#timerBox .btn{font-size:13px;padding:3px 9px}
+.slide.test .mcq li{font-size:29px!important;margin:0 0 18px!important}
+.slide.test .mcq .opts{font-size:24px}
+/* ---- quiz (Lecture 9) ---- */
+.slide.quiz .qz p{font-size:36px;line-height:1.4;margin:34px 0 0}
+.mk{color:var(--muted);font-size:.8em;white-space:nowrap}
+.qkey p{font-size:21px;line-height:1.35;margin:0 0 10px}
+.qkey .mk{color:var(--accent);font-weight:700;margin-left:6px}
+.reader .slide.quiz .qz p{font-size:17px;margin-top:14px}
+.reader .qkey p{font-size:15px}
+.reader .slide .diagram svg[viewBox="0 0 720 400"]{width:350px!important}
+
+</style>
+</head>
+<body>
+<div id="pv" aria-label="Presenter view">
+  <div id="pvBar">
+    <div><span class="lbl">Elapsed</span><span class="big" id="pvElapsed">0:00</span></div>
+    <div><button id="pvClockToggle" type="button">Start</button> <button id="pvClockReset" type="button">Reset</button></div>
+    <div><span class="lbl">Slide</span><span class="big" id="pvSlide">1 / 1</span></div>
+    <div><span class="lbl">Section</span><span id="pvSection" style="font-size:18px"></span></div>
+    <div><span class="lbl">Pace</span><span id="pvPace" style="font-size:18px">not started</span></div>
+    <span class="sp"></span>
+    <div><span class="lbl">Audience screen</span><span id="pvLink" style="font-size:15px">waiting…</span></div>
+    <div><span class="lbl">Time now</span><span class="big" id="pvNow">--:--</span></div>
+  </div>
+  <div id="pvVSplit" class="pvSplit" role="separator" aria-orientation="vertical" aria-label="Resize live slide and next slide" tabindex="0" title="Drag to resize · double-click to reset"></div>
+  <div id="pvNextWrap"><div id="pvNextLbl">Next</div><div id="pvNext"><div id="pvNextStage"></div></div></div>
+  <div id="pvTools">
+    <button type="button" id="pvToolsToggle" title="Hide the tool buttons to make more room (show them again here)">▾ Hide tools</button>
+    <button type="button" data-tool="laser" title="Laser pointer (L)">Laser <kbd>L</kbd></button>
+    <button type="button" data-tool="spot" title="Spotlight (S)">Spotlight <kbd>S</kbd></button>
+    <button type="button" data-tool="pen" title="Pen (P)">Pen <kbd>P</kbd></button>
+    <button type="button" data-tool="hl" title="Highlight words (H)">Highlight <kbd>H</kbd></button>
+    <button type="button" data-tool="zoom" title="Zoom (Z)">Zoom <kbd>Z</kbd></button>
+    <button type="button" data-act="clear" title="Clear ink and highlights on this slide (E)">Clear <kbd>E</kbd></button>
+    <button type="button" data-act="black" title="Black screen (B)">Black <kbd>B</kbd></button>
+    <button type="button" data-act="white" title="White screen (W)">White <kbd>W</kbd></button>
+    <button type="button" data-act="timer" title="Activity timer (T)">Timer <kbd>T</kbd></button>
+    <button type="button" data-act="overview" title="All slides (O)">Slides <kbd>O</kbd></button>
+    <button type="button" data-act="edit" title="Edit slide text and notes, hide or delete slides, save (Shift+E)">Edit <kbd>⇧E</kbd></button>
+    <button type="button" data-act="prevslide" title="Previous slide, skipping reveals (Shift+←)">⏮ Prev slide</button>
+    <button type="button" data-act="prev" title="Previous">◀ Back</button>
+    <button type="button" data-act="next" title="Next">Next ▶</button>
+    <button type="button" data-act="revealall" title="Show everything on this slide (A)">Reveal all <kbd>A</kbd></button>
+    <button type="button" data-act="nextslide" title="Next slide, skipping reveals (Shift+→)">Next slide ⏭</button>
+  </div>
+  <div id="pvHSplit" class="pvSplit" role="separator" aria-orientation="horizontal" aria-label="Resize slides and notes" tabindex="0" title="Drag to resize · double-click to reset"></div>
+  <div id="pvNotesWrap">
+    <div id="pvNotesBar">Speaker notes <span style="flex:1"></span><button type="button" id="pvLayoutReset" title="Put the panels back to their default sizes">Reset layout</button><button type="button" id="pvSmaller">A−</button><button type="button" id="pvBigger">A+</button></div>
+    <div id="pvNotes"></div>
+  </div>
+</div>
+
+<div id="viewport"><div id="stage" class="bg-grid" data-sync-root="stage">
+<div id="sectionLabel"></div><div id="hud"></div><div id="slideNum"></div><div id="toolBadge"></div>
+<!-- ================= SLIDES ================= -->
+<!-- Lecture 10: Managing stress (Morrison and Bennett, An Introduction to Health Psychology, Chapter 13, pp. 372–392).
+     Three hours. Course outline Topic 12 (interactive session). No quiz this week: the lecture ends with an open class discussion.
+     The top-right counter numbers content slides only. -->
+
+<!-- ============ OPENING ============ -->
+<section class="slide center" data-section="Opening" data-at="0" data-title="Title" data-nocount>
+  <p class="muted" style="font-size:26px">Health Psychology, Lecture 10 · Morrison and Bennett, Chapter 13</p>
+  <h1 style="font-size:150px;line-height:1.02;margin-top:14px">Managing stress</h1>
+  <p style="font-size:36px;margin-top:20px;color:var(--muted)">Change the thoughts, change your relationship with them, or change the situation</p>
+  <p class="lead frag" style="margin-top:34px">Today you will try several of these techniques yourselves, and we finish with an open discussion instead of a quiz.</p>
+</section>
+
+<section class="slide" data-title="Can stress be changed?">
+  <h2 class="h2s">From moderators to management: can stress be changed?</h2>
+  <p class="cite">Chapter 13 · Chapter outline · p. 374</p>
+  <div class="ask frag"><p>Think of the last time you were really stressed. What did you actually do about it, and did it work?</p></div>
+  <p class="frag" style="margin-top:14px">Last week's four moderators were coping, personality, beliefs and emotions, and social support. Today asks whether they can be <strong>taught</strong>.</p>
+  <div class="grid3" style="gap:22px;margin-top:18px">
+    <div class="panel c2 frag"><p class="small"><strong>Section 1:</strong> stress management training, which changes stressful thoughts, tension and behaviour.</p></div>
+    <div class="panel c1 frag"><p class="small"><strong>Section 2:</strong> mindfulness and ACT, which change our relationship with stressful thoughts.</p></div>
+    <div class="panel c3 frag"><p class="small"><strong>Section 3:</strong> preventing stress at work and in hospital, which changes the situation.</p></div>
+  </div>
+  <p class="frag push small">We finish with an open discussion: should we change the person, or the situation?</p>
+</section>
+
+<!-- ============ 1. STRESS MANAGEMENT TRAINING ============ -->
+<section class="slide center divider" data-section="Stress management training" data-at="5" data-title="Section 1: Stress management training" data-nocount>
+  <p class="secnum">Section 1 of 3 · Morrison Chapter 13 · pp. 374–379</p>
+  <h1 class="c2" style="font-size:104px">Stress management training</h1>
+  <div class="bar" style="background:var(--cat2)"></div>
+  <p class="why">If stress comes from how we interpret events, then changing the interpretation should change the stress.</p>
+</section>
+
+<section class="slide" data-title="The cognitive-behavioural model">
+  <h2 class="h2s">The cognitive-behavioural model of stress: Beck and Ellis</h2>
+  <p class="cite">Chapter 13 · Stress theory: a quick review · pp. 374–375 · Figure 13.1 redrawn</p>
+  <div class="ask frag"><p style="font-size:24px">Your teacher says, "See me after class." What is the first thought that pops into your head?</p></div>
+  <p class="frag small"><strong>Beck (1976) and Ellis (1977):</strong> our thoughts about events, not the events themselves, decide how we feel. Stress comes from "faulty" thinking that exaggerates the negative. <strong>Automatic negative thoughts</strong> pop up first, without logic, and are believed because they are automatic.</p>
+  <div class="dg" style="max-width:1080px;margin:4px auto 0"><div class="diagram"><svg viewBox="0 0 1392 330" width="1392" height="330" role="img" aria-label="The cognitive-behavioural model of stress: an event is interpreted through surface cognitions, shaped by deeper schemata, and the thoughts drive emotion, arousal and behaviour, which feed back into more negative thoughts">
+<defs><marker id="ah-cbmodel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+<g class="frag">
+<rect x="0" y="120" width="250" height="96" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--line);"/>
+<text x="125.0" y="163.5" text-anchor="middle" style="font-family:var(--body);font-size:25px;font-weight:700;fill:var(--ink);">An event</text>
+<text x="125.0" y="190.9" text-anchor="middle" style="font-family:var(--body);font-size:21px;font-weight:400;fill:var(--muted);">&#x27;See me after class&#x27;</text><line x1="252" y1="168" x2="306" y2="168" stroke-width="2.5" style="stroke:var(--muted);" marker-end="url(#ah-cbmodel)"/>
+</g>
+<g class="frag">
+<rect x="310" y="40" width="400" height="110" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat2);"/>
+<text x="510.0" y="77.4" text-anchor="middle" style="font-family:var(--body);font-size:25px;font-weight:700;fill:var(--ink);">Surface cognitions</text>
+<text x="510.0" y="104.7" text-anchor="middle" style="font-family:var(--body);font-size:21px;font-weight:400;fill:var(--muted);">automatic negative thoughts:</text>
+<text x="510.0" y="131.0" text-anchor="middle" style="font-family:var(--body);font-size:21px;font-weight:400;fill:var(--muted);">&#x27;I&#x27;m in trouble&#x27;</text><line x1="510" y1="236" x2="510" y2="154" stroke-width="2.5" style="stroke:var(--muted);" marker-end="url(#ah-cbmodel)"/><rect x="310" y="240" width="400" height="84" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat1);"/>
+<text x="510.0" y="277.2" text-anchor="middle" style="font-family:var(--body);font-size:24px;font-weight:700;fill:var(--ink);">Cognitive schemata</text>
+<text x="510.0" y="304.2" text-anchor="middle" style="font-family:var(--body);font-size:21px;font-weight:400;fill:var(--muted);">deep beliefs: &#x27;I must be perfect&#x27;</text>
+</g>
+<g class="frag">
+<line x1="712" y1="95" x2="772" y2="95" stroke-width="2.5" style="stroke:var(--muted);" marker-end="url(#ah-cbmodel)"/><rect x="776" y="20" width="300" height="70" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat3);"/>
+<text x="926.0" y="50.4" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:700;fill:var(--ink);">Emotion</text>
+<text x="926.0" y="76.3" text-anchor="middle" style="font-family:var(--body);font-size:20px;font-weight:400;fill:var(--muted);">fear, worry</text><rect x="776" y="110" width="300" height="70" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat3);"/>
+<text x="926.0" y="140.4" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:700;fill:var(--ink);">Arousal</text>
+<text x="926.0" y="166.3" text-anchor="middle" style="font-family:var(--body);font-size:20px;font-weight:400;fill:var(--muted);">racing heart (SAM)</text><rect x="776" y="200" width="300" height="70" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat3);"/>
+<text x="926.0" y="230.4" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:700;fill:var(--ink);">Behaviour</text>
+<text x="926.0" y="256.3" text-anchor="middle" style="font-family:var(--body);font-size:20px;font-weight:400;fill:var(--muted);">avoid her all day</text><path d="M740 95 L740 145 L772 145" stroke-width="2.5" style="fill:none;stroke:var(--muted);" marker-end="url(#ah-cbmodel)"/><path d="M740 145 L740 235 L772 235" stroke-width="2.5" style="fill:none;stroke:var(--muted);" marker-end="url(#ah-cbmodel)"/>
+</g>
+<g class="frag">
+<path d="M1078 55 L1120 55 L1120 8 L520 8 L520 36" stroke-width="2.5" style="fill:none;stroke:var(--accent);stroke-dasharray:8 6;" marker-end="url(#ah-cbmodel)"/><text x="1250" y="150" text-anchor="middle" style="font-family:var(--body);font-size:21px;font-weight:400;fill:var(--accent);font-style:italic;">feeling worse feeds</text><text x="1250" y="178" text-anchor="middle" style="font-family:var(--body);font-size:21px;font-weight:400;fill:var(--accent);font-style:italic;">more negative thoughts</text>
+</g>
+</svg></div></div>
+  <div class="grid2" style="grid-template-columns:1.3fr 0.7fr;gap:24px;align-items:center">
+    <p class="frag small"><strong>Beck's thinking errors</strong> include catastrophic thinking ("I'm bound to lose my job"), over-generalisation, arbitrary inference and selective abstraction.</p>
+    <div class="panel accent frag"><p class="small"><strong>Write down</strong> one automatic negative thought you've had about this semester's exams.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Changing triggers and relaxation">
+  <h2 class="h2s">Stress management training: changing triggers and relaxation</h2>
+  <p class="cite">Chapter 13 · Stress management training; Changing triggers; Relaxation training · pp. 375–378 · Figure 13.2</p>
+  <div class="ask frag"><p style="font-size:24px">What triggers your stress on an ordinary day? Name one trigger you could actually change.</p></div>
+  <p class="frag small"><strong>Stress management training</strong> targets four things: <strong>triggers</strong>, through problem-solving; <strong>thinking errors</strong>, through cognitive techniques; <strong>physical tension</strong>, through relaxation; and <strong>"stressed" behaviour</strong>, by rehearsing other responses. Changing triggers is often neglected, yet preventing stress is the most effective way to reduce it.</p>
+  <table class="tbl frag" style="margin-top:12px">
+    <thead><tr><th>A stress diary (Figure 13.2)</th><th>Trigger</th><th>Tension (0–100)</th><th>Thoughts</th><th>What I did</th></tr></thead>
+    <tbody><tr><td>Monday, 8:40 a.m.</td><td>Stuck on Shahrah-e-Faisal, late for class</td><td>70</td><td>"She'll mark me absent again."</td><td>Honked; skipped breakfast</td></tr></tbody></table>
+  <p class="frag small" style="margin-top:12px"><strong>Relaxation training</strong> has three phases: learn to relax in a quiet room, monitor tension during the day, then relax while dealing with stress. It is usually based on <strong>Jacobson's (1938) deep muscle relaxation</strong>: tensing and then relaxing each muscle group in turn.</p>
+  <div class="panel accent frag push"><p class="small"><strong>Let's try it (5 minutes).</strong> Rate your tension from 0 to 100 now. We'll rate it again afterwards.</p></div>
+</section>
+
+<section class="slide" data-title="Cognitive interventions">
+  <h2 class="h2s">Cognitive interventions: self-instruction and cognitive restructuring</h2>
+  <p class="cite">Chapter 13 · Cognitive interventions · p. 378</p>
+  <div class="ask frag"><p style="font-size:24px">What do you say to yourself just before an exam starts? Is it helping?</p></div>
+  <div class="grid2" style="gap:26px;align-items:start">
+    <div class="panel c2 frag"><p class="small"><strong>Self-instruction training (Meichenbaum 1985)</strong> replaces stressful thoughts with rehearsed "coping" self-talk: a reminder to use your skills ("Breathe, relax your shoulders"), or reassurance ("You've done this before; you can do it again").</p></div>
+    <div class="panel c1 frag"><p class="small"><strong>Cognitive restructuring</strong> treats a stressful thought as a hypothesis, not a fact, and <strong>challenges the evidence</strong> for it. Beck called this the Socratic method, or "guided discovery".</p></div>
+  </div>
+  <ol class="frag" style="font-size:24px;line-height:1.4;margin-top:14px">
+    <li>What evidence supports or contradicts my thought?</li>
+    <li>Are there other ways to think about this situation?</li>
+    <li>Could I be making a mistake in the way I'm thinking?</li>
+  </ol>
+  <div class="grid2" style="grid-template-columns:1.3fr 0.7fr;gap:24px;align-items:center;margin-top:8px">
+    <div class="panel accent frag"><p class="small"><strong>Try it:</strong> Ali says, "If I fail this viva, my whole degree is ruined." Challenge it with the three questions. Then, in pairs, challenge the thought you wrote down.</p></div>
+    <div class="optvid frag"><p class="small"><span class="vtag">Optional video · skip if short</span><a class="btn" href="https://www.youtube.com/watch?v=nRI1TQWrSHw" target="_blank" rel="noopener">▶ Cognitive restructuring · 6 min</a></p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Behavioural interventions and stress inoculation">
+  <h2 class="h2s">Behavioural interventions and stress inoculation training</h2>
+  <p class="cite">Chapter 13 · Behavioural interventions; Stress inoculation training · pp. 378–379</p>
+  <div class="ask frag"><p style="font-size:24px">Think of a stressed driver in Karachi traffic. What does he do that makes his own stress worse?</p></div>
+  <p class="frag small"><strong>Behavioural interventions</strong> change how we respond to a trigger. Morrison's driving example is to keep to the speed limit, relax at the lights and not cut in. The rule of thumb is to stop and plan, even for a few seconds, before acting.</p>
+  <p class="frag small" style="margin-top:10px"><strong>Stress inoculation training (Meichenbaum 1985)</strong> combines fitting <strong>behaviour</strong>, <strong>relaxation</strong> and coping <strong>self-talk</strong>, rehearsed before a stressor you can expect.</p>
+  <div class="dg" style="max-width:1160px;margin:2px auto 0"><div class="diagram"><svg viewBox="0 0 1392 250" width="1392" height="250" role="img" aria-label="Stress inoculation training: rehearse behaviour, relaxation and self-talk before a stressor, use them during it, and review afterwards">
+<defs><marker id="ah-sit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+<g class="frag">
+<rect x="0" y="20" width="440" height="120" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat2);"/>
+<text x="220.0" y="61.8" text-anchor="middle" style="font-family:var(--body);font-size:27px;font-weight:700;fill:var(--ink);">1 · Before: rehearse</text>
+<text x="220.0" y="90.7" text-anchor="middle" style="font-family:var(--body);font-size:22px;font-weight:400;fill:var(--muted);">practise what to do,</text>
+<text x="220.0" y="118.2" text-anchor="middle" style="font-family:var(--body);font-size:22px;font-weight:400;fill:var(--muted);">how to relax, what to say</text><line x1="442" y1="80" x2="474" y2="80" stroke-width="2.5" style="stroke:var(--muted);" marker-end="url(#ah-sit)"/>
+</g>
+<g class="frag">
+<rect x="476" y="20" width="440" height="120" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat1);"/>
+<text x="696.0" y="61.8" text-anchor="middle" style="font-family:var(--body);font-size:27px;font-weight:700;fill:var(--ink);">2 · During: enact</text>
+<text x="696.0" y="90.7" text-anchor="middle" style="font-family:var(--body);font-size:22px;font-weight:400;fill:var(--muted);">fitting behaviour, relaxation,</text>
+<text x="696.0" y="118.2" text-anchor="middle" style="font-family:var(--body);font-size:22px;font-weight:400;fill:var(--muted);">coping self-talk</text><line x1="918" y1="80" x2="950" y2="80" stroke-width="2.5" style="stroke:var(--muted);" marker-end="url(#ah-sit)"/>
+</g>
+<g class="frag">
+<rect x="952" y="20" width="440" height="120" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat3);"/>
+<text x="1172.0" y="61.8" text-anchor="middle" style="font-family:var(--body);font-size:27px;font-weight:700;fill:var(--ink);">3 · After: review</text>
+<text x="1172.0" y="90.7" text-anchor="middle" style="font-family:var(--body);font-size:22px;font-weight:400;fill:var(--muted);">what worked? what to change?</text>
+<text x="1172.0" y="118.2" text-anchor="middle" style="font-family:var(--body);font-size:22px;font-weight:400;fill:var(--muted);">learn, don&#x27;t judge</text>
+</g>
+<g class="frag">
+<text x="696" y="196" text-anchor="middle" style="font-family:var(--body);font-size:22px;font-weight:700;fill:var(--accent);">Like a vaccine: a small, safe dose of stress in practice builds resistance to the real thing.</text><text x="696" y="232" text-anchor="middle" style="font-family:var(--body);font-size:18px;font-weight:400;fill:var(--muted);font-style:italic;">Meichenbaum (1985)</text>
+</g>
+</svg></div></div>
+  <div class="panel accent frag push"><p class="small"><strong>In groups (5 minutes):</strong> plan a stress inoculation for your next class presentation. What will you rehearse, what will you say to yourself, and how will you relax?</p></div>
+</section>
+
+<!-- ============ BREAK ============ -->
+<section class="slide center" data-section="Break" data-at="65" data-title="Break" data-countdown="600" data-nocount>
+  <h2 style="font-size:96px">Break</h2>
+  <div data-cd-display>10:00</div>
+  <div><button class="btn" data-cd-start>Start break timer</button></div>
+</section>
+
+<!-- ============ 2. THIRD WAVE ============ -->
+<section class="slide center divider" data-section="Mindfulness and ACT" data-at="75" data-title="Section 2: The third wave" data-nocount>
+  <p class="secnum">Section 2 of 3 · pp. 379–382</p>
+  <h1 class="c1" style="font-size:104px">The third wave: mindfulness and ACT</h1>
+  <div class="bar" style="background:var(--cat1)"></div>
+  <p class="why">Newer therapies don't try to change stressful thoughts. They change our relationship with them.</p>
+</section>
+
+<section class="slide" data-title="The third wave therapies">
+  <h2 class="h2s">The third wave therapies: feel the fear, but do it anyway</h2>
+  <p class="cite">Chapter 13 · The third wave therapies · pp. 379–380</p>
+  <div class="ask frag"><p style="font-size:24px">When you avoid something you fear, such as asking a question in class, does the fear get smaller or bigger next time?</p></div>
+  <p class="frag small">The <strong>first wave</strong> of therapy was behavioural, based on Pavlov's and Skinner's conditioning, and ignored thoughts. The <strong>second wave</strong>, Section 1, put thoughts at the centre. The <strong>third wave</strong> (Hayes et al. 2004) says that <strong>avoidance</strong> keeps fear alive, because we never learn that we could cope.</p>
+  <table class="tbl frag" style="margin-top:14px">
+    <thead><tr><th></th><th>Second wave (CBT)</th><th>Third wave (mindfulness, ACT)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Stressful thoughts</strong></td><td>Challenged and changed</td><td>Noticed and tolerated, not challenged</td></tr>
+      <tr><td><strong>Main tools</strong></td><td>Cognitive restructuring, relaxation</td><td>Mindfulness, acceptance</td></tr>
+      <tr><td><strong>Success means</strong></td><td>Less stressful thinking and arousal</td><td>Doing more of what you used to avoid</td></tr>
+      <tr><td><strong>Agoraphobia example</strong></td><td>Challenge "I'll collapse outside", relax, go out step by step</td><td>Let the thought be there, see it has no power, go out anyway</td></tr>
+    </tbody></table>
+  <p class="frag push">The third wave's motto is <strong>"Feel the fear, but do it anyway."</strong></p>
+</section>
+
+<section class="slide" data-title="Mindfulness and MBSR">
+  <h2 class="h2s">Mindfulness-based interventions and MBSR</h2>
+  <p class="cite">Chapter 13 · Mindfulness-based interventions · pp. 380–381 · Not in the book: Sarfraz et al. (2023)</p>
+  <div class="ask frag"><p style="font-size:24px">How many times today have you been doing one thing while your mind was somewhere else?</p></div>
+  <p class="frag small"><strong>Mindfulness</strong> comes from Buddhist practice. It means attending to the present moment, not the past or the future, and seeing that <strong>"thoughts are just thoughts"</strong>. Bishop et al. (2004) describe two parts: noticing thoughts, feelings and sensations as they happen, and meeting them with curiosity, openness and acceptance.</p>
+  <p class="frag small" style="margin-top:10px"><strong>Mindfulness-based stress reduction (Kabat-Zinn)</strong> is an 8–10-week group course with a weekly 2-hour class, a 45-minute body scan, sitting meditation on the breath, gentle yoga, and 45 minutes of home practice a day.</p>
+  <div class="grid2" style="grid-template-columns:0.8fr 1.2fr;gap:24px;align-items:center;margin-top:12px">
+    <div class="optvid frag"><p class="small"><span class="vtag">Video · 4 min · play now</span><a class="btn" href="https://www.youtube.com/watch?v=y7u5-YBgmQ4" target="_blank" rel="noopener">▶ Breathing practice</a></p></div>
+    <div class="panel accent frag"><p class="small"><strong>Pakistan (Not in the book):</strong> at NUST, 156 students were randomly assigned to an online mindfulness course or a waiting list. Only 32 of the 80 offered the course finished it, though those in the course group reported less stress (Sarfraz et al. 2023).</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Acceptance and Commitment Therapy">
+  <h2 class="h2s">Acceptance and Commitment Therapy (ACT)</h2>
+  <p class="cite">Chapter 13 · Acceptance and Commitment Therapy · pp. 381–382</p>
+  <div class="ask frag"><p style="font-size:24px">For the next ten seconds, try not to think of a pink elephant.</p></div>
+  <div class="grid2" style="grid-template-columns:1.05fr 0.95fr;gap:30px;align-items:start">
+    <div>
+      <p class="frag small"><strong>ACT (Hayes et al. 2004)</strong> uses acceptance, mindfulness, commitment and behaviour change to increase <strong>psychological flexibility</strong>. Thoughts and feelings are not seen as directing what we do.</p>
+      <p class="frag small" style="margin-top:10px"><strong>The paradox:</strong> the more you try to avoid painful thoughts, the more you have them. "Control is the problem, not the solution."</p>
+      <div class="panel accent frag" style="margin-top:12px"><p class="small"><strong>Try defusion:</strong> say your thought from slide 2 to yourself. Then say, "I'm having the thought that…". Then, "I notice I'm having the thought that…". Did it feel different?</p></div>
+      <div class="optvid frag" style="margin-top:10px"><p class="small"><span class="vtag">Optional video · skip if short</span><a class="btn" href="https://www.youtube.com/watch?v=vyxc889gQtY" target="_blank" rel="noopener">▶ Monsters on a boat · 5 min</a></p></div>
+    </div>
+    <div class="dg" style="max-width:640px;margin:0 auto"><div class="diagram"><svg viewBox="0 0 760 430" width="760" height="430" role="img" aria-label="ACT&#x27;s five core processes around psychological flexibility: acceptance, cognitive defusion, contact with the present moment, values, and committed action">
+<defs><marker id="ah-act" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+<g class="frag">
+<rect x="230" y="165" width="300" height="100" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--accent);"/>
+<text x="380.0" y="209.0" text-anchor="middle" style="font-family:var(--body);font-size:26px;font-weight:700;fill:var(--ink);">Psychological</text>
+<text x="380.0" y="239.5" text-anchor="middle" style="font-family:var(--body);font-size:24px;font-weight:400;fill:var(--muted);">flexibility</text>
+</g>
+<g class="frag">
+<rect x="265" y="10" width="230" height="64" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat2);"/>
+<text x="380.0" y="49.6" text-anchor="middle" style="font-family:var(--body);font-size:22px;font-weight:700;fill:var(--ink);">Acceptance</text><line x1="380" y1="132" x2="380" y2="103" stroke-width="2.5" style="stroke:var(--cat2);stroke-dasharray:6 5"/>
+</g>
+<g class="frag">
+<rect x="20" y="110" width="230" height="64" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat1);"/>
+<text x="135.0" y="149.6" text-anchor="middle" style="font-family:var(--body);font-size:22px;font-weight:700;fill:var(--ink);">Cognitive defusion</text><line x1="277" y1="180" x2="184" y2="168" stroke-width="2.5" style="stroke:var(--cat1);stroke-dasharray:6 5"/>
+</g>
+<g class="frag">
+<rect x="20" y="330" width="230" height="64" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat3);"/>
+<text x="135.0" y="369.6" text-anchor="middle" style="font-family:var(--body);font-size:22px;font-weight:700;fill:var(--ink);">Present moment</text><line x1="277" y1="286" x2="184" y2="311" stroke-width="2.5" style="stroke:var(--cat3);stroke-dasharray:6 5"/>
+</g>
+<g class="frag">
+<rect x="520" y="330" width="230" height="64" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat2);"/>
+<text x="635.0" y="369.6" text-anchor="middle" style="font-family:var(--body);font-size:22px;font-weight:700;fill:var(--ink);">Values</text><line x1="487" y1="286" x2="584" y2="311" stroke-width="2.5" style="stroke:var(--cat2);stroke-dasharray:6 5"/>
+</g>
+<g class="frag">
+<rect x="520" y="110" width="230" height="64" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat1);"/>
+<text x="635.0" y="149.6" text-anchor="middle" style="font-family:var(--body);font-size:22px;font-weight:700;fill:var(--ink);">Committed action</text><line x1="487" y1="180" x2="584" y2="168" stroke-width="2.5" style="stroke:var(--cat1);stroke-dasharray:6 5"/>
+</g>
+</svg></div></div>
+  </div>
+</section>
+
+<!-- ============ 3. PREVENTING STRESS ============ -->
+<section class="slide center divider" data-section="Preventing stress" data-at="115" data-title="Section 3: Preventing stress" data-nocount>
+  <p class="secnum">Section 3 of 3 · pp. 382–391</p>
+  <h1 class="c3" style="font-size:104px">Preventing stress at work and in hospital</h1>
+  <div class="bar" style="background:var(--cat3)"></div>
+  <p class="why">Most stressed people will never attend a workshop, so health psychologists also try to reach them where they work and where they are treated.</p>
+</section>
+
+<section class="slide" data-title="Stress management in the workplace">
+  <h2 class="h2s">Does stress management work? Stress management in the workplace</h2>
+  <p class="cite">Chapter 13 · Preventing stress; Stress management in the workplace · pp. 382–385</p>
+  <div class="ask frag"><p style="font-size:24px">If Greenwich offered a free 8-week stress workshop, would you go? Who would actually turn up every week?</p></div>
+  <div class="grid2" style="gap:24px;align-items:start">
+    <div class="panel c2 frag"><p class="small"><strong>Second-wave programmes work:</strong> they reduced both perceived stress and the stress hormone cortisol (Storch et al. 2007; Hammerfald et al. 2006).</p></div>
+    <div class="panel c1 frag"><p class="small"><strong>Mindfulness works too:</strong> it reduced stress and rumination in students (Shapiro et al. 2008), and matched CBT on well-being, stress and depression (Smith et al. 2008).</p></div>
+  </div>
+  <p class="frag small" style="margin-top:12px"><strong>The problem is reach.</strong> Few people attend workshops, so programmes target "captive audiences", especially people at work. In the UK, work stress makes over half a million people ill and accounts for an estimated 13.5 million lost working days a year.</p>
+  <p class="frag small" style="margin-top:10px"><strong>Workplace programmes</strong> have a limited but significant benefit (Richardson and Rothstein 2008), and each one mainly improves what it targets: in Eriksen et al. (2002), exercise improved fitness and stress training reduced stress, but neither reduced sick leave.</p>
+  <p class="frag push small"><strong>Criticism:</strong> individual programmes attract only a minority of staff, and they put the burden of coping on the worker.</p>
+</section>
+
+<section class="slide" data-title="Organisational interventions">
+  <h2 class="h2s">Organisational interventions: changing the workplace</h2>
+  <p class="cite">Chapter 13 · Stress management in the workplace; Do organisational interventions work? · pp. 383–388 · Table 13.1</p>
+  <div class="ask frag"><p style="font-size:24px">What stresses a nurse in a busy hospital that a workshop can't fix?</p></div>
+  <table class="tbl frag">
+    <thead><tr><th>Professional issues</th><th>Patient issues</th><th>Work issues</th></tr></thead>
+    <tbody><tr><td>Promotion, colleagues, management, working beyond your knowledge</td><td>Distressed or "difficult" relatives, dying patients, complaints</td><td>Shift work, workload, poor equipment, work intruding on home</td></tr></tbody></table>
+  <p class="frag small" style="margin-top:12px"><strong>Ask the staff:</strong> in Morrison's own case history, focus groups from cleaners to managers named the problems and the solutions, such as a hospital bus that didn't match shift times, poor parking and a culture that punished people who didn't work overtime.</p>
+  <p class="frag small" style="margin-top:10px"><strong>Does it work?</strong> In 39 studies, interventions that changed several things at once, such as hours, control over the job and physical conditions, were <strong>nearly three times more effective</strong> than those with one target (Montano et al. 2014).</p>
+  <div class="panel accent frag push"><p class="small"><strong>Greenwich Works (3 minutes in groups):</strong> for night-shift workers, list two individual changes and two organisational changes that could reduce their stress.</p></div>
+</section>
+
+<section class="slide" data-title="Preparing patients for surgery">
+  <h2 class="h2s">Minimising stress in hospital: preparing patients for surgery</h2>
+  <p class="cite">Chapter 13 · Minimising stress in hospital settings; Ban football . . . save a life! · pp. 388–391</p>
+  <div class="ask frag"><p style="font-size:24px">Before an operation or a dental procedure, would you rather know everything that will happen, or as little as possible?</p></div>
+  <p class="frag small">Anxiety before surgery increases pain, painkiller use and even time in hospital. Giving patients a sense of control through information usually helps (Ong et al. 2009). <strong>Procedural information</strong> says what will happen; <strong>sensory information</strong> says what it will feel like.</p>
+  <div class="panel c2 frag" style="margin-top:12px"><p class="small"><strong>Match the patient (Morgan et al. 1998):</strong> "information seekers" were less anxious when given information, and "avoiders" were less anxious without it. These are Lecture 9's monitors and blunters.</p></div>
+  <div class="grid2" style="gap:24px;align-items:start;margin-top:12px">
+    <div class="panel c1 frag"><p class="small"><strong>In the spotlight:</strong> heart attacks among German men were three times as common on days Germany played in the 2006 World Cup (Wilbert-Lampen et al. 2008).</p></div>
+    <div class="panel accent frag"><p class="small"><strong>Discuss (Not in the book):</strong> Pakistan–India matches. A Karachi cardiologist said cardiac arrests from match excitement are rare. Is a news story evidence?</p></div>
+  </div>
+</section>
+
+<!-- ============ DISCUSSION ============ -->
+<section class="slide" data-section="Discussion" data-at="150" data-title="Open discussion">
+  <h2 class="h2s">Open discussion: change the person, or change the situation?</h2>
+  <p class="cite">Chapter 13 · What do you think? · p. 375</p>
+  <div class="ask frag"><p>Stress management assumes that stress lies within the individual. But surgery, poverty or a demanding job would stress almost anyone. Should health psychologists teach people to cope, or change the sources of stress?</p></div>
+  <ul class="frag" style="font-size:25px;line-height:1.45;margin-top:14px">
+    <li>Should Greenwich offer a mindfulness course, or stop so many deadlines falling in the same week?</li>
+    <li>For night-shift workers, is relaxation training enough?</li>
+    <li>Load-shedding is a stressor nobody here can change. Which technique from today fits it best?</li>
+    <li>Look back at the list on the board from the start of the lecture. Which of those were second wave, third wave or changing the situation?</li>
+  </ul>
+</section>
+
+<!-- ============ WRAP-UP ============ -->
+<section class="slide" data-section="Wrap-up" data-at="175" data-title="Wrap-up">
+  <h2 class="h2s">Wrap-up: three ways to manage stress</h2>
+  <p class="cite">Chapter 13</p>
+  <div class="dg" style="max-width:1300px;margin:10px auto 0"><div class="diagram"><svg viewBox="0 0 1392 300" width="1392" height="300" role="img" aria-label="Three ways to manage stress: change the thoughts, change your relationship with the thoughts, or change the situation">
+<defs><marker id="ah-wrap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+<g class="frag">
+<rect x="0" y="20" width="440" height="200" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat2);"/>
+<text x="220.0" y="72.2" text-anchor="middle" style="font-family:var(--body);font-size:28px;font-weight:700;fill:var(--ink);">Change the thoughts</text>
+<text x="220.0" y="102.3" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:400;fill:var(--muted);">second wave (Section 1)</text>
+<text x="220.0" y="131.1" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:400;fill:var(--muted);">cognitive restructuring,</text>
+<text x="220.0" y="159.8" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:400;fill:var(--muted);">self-instruction, stress</text>
+<text x="220.0" y="188.6" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:400;fill:var(--muted);">inoculation, relaxation</text>
+</g>
+<g class="frag">
+<rect x="476" y="20" width="440" height="200" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat1);"/>
+<text x="696.0" y="72.2" text-anchor="middle" style="font-family:var(--body);font-size:28px;font-weight:700;fill:var(--ink);">Change your relationship</text>
+<text x="696.0" y="102.3" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:400;fill:var(--muted);">third wave (Section 2)</text>
+<text x="696.0" y="131.1" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:400;fill:var(--muted);">mindfulness and MBSR;</text>
+<text x="696.0" y="159.8" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:400;fill:var(--muted);">ACT: acceptance, defusion,</text>
+<text x="696.0" y="188.6" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:400;fill:var(--muted);">values, committed action</text>
+</g>
+<g class="frag">
+<rect x="952" y="20" width="440" height="200" rx="10" stroke-width="2.5" style="fill:var(--bg2);stroke:var(--cat3);"/>
+<text x="1172.0" y="72.2" text-anchor="middle" style="font-family:var(--body);font-size:28px;font-weight:700;fill:var(--ink);">Change the situation</text>
+<text x="1172.0" y="102.3" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:400;fill:var(--muted);">prevention (Section 3)</text>
+<text x="1172.0" y="131.1" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:400;fill:var(--muted);">triggers; organisational</text>
+<text x="1172.0" y="159.8" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:400;fill:var(--muted);">change at work; preparing</text>
+<text x="1172.0" y="188.6" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:400;fill:var(--muted);">patients for surgery</text>
+</g>
+<g class="frag">
+<text x="696" y="276" text-anchor="middle" style="font-family:var(--body);font-size:23px;font-weight:700;fill:var(--accent);">Morrison&#x27;s answer to today&#x27;s discussion: we need all three.</text>
+</g>
+</svg></div></div>
+  <p class="frag lead" style="margin-top:10px"><strong>Optional challenge:</strong> keep a stress diary for three days, and try one technique from today.</p>
+</section>
+
+<section class="slide" data-title="Image credits" data-nocount>
+  <h2>Image credits</h2>
+  <p class="small muted">Click a title for the source page and full licence.</p>
+  <ul class="clean" style="columns:2;column-gap:60px;display:block;margin-top:6px">
+
+  </ul>
+</section>
+
+<section class="slide center" data-title="Next week" data-nocount>
+  <h2 style="font-size:80px">Next week</h2>
+  <p class="lead" style="margin-top:20px">Chapter 14, "The impact and outcomes of illness: patient perspective".</p>
+</section>
+
+<!-- =============== END SLIDES =============== -->
+</div></div>
+
+<div id="timerBox" role="dialog" aria-label="Activity timer" data-sync-root="timer">
+  <div class="t" data-timer-display>3:00</div>
+  <div class="row"><button class="btn" type="button" data-timer-set="1">1 min</button><button class="btn" type="button" data-timer-set="3">3 min</button><button class="btn" type="button" data-timer-set="5">5 min</button><button class="btn" type="button" data-timer-set="10">10 min</button><button class="btn" type="button" data-timer-go>Start</button><button class="btn" type="button" data-timer-close>Close</button></div>
+</div>
+<div class="overlay" id="overview"><h4 style="margin-top:0">All slides <span class="muted" style="font-size:16px;font-family:var(--body)">Press O or Esc to close</span></h4><div id="ovBody"></div></div>
+<div class="overlay" id="blank"></div>
+<div class="overlay" id="whiteout"></div>
+<div class="overlay" id="help"></div>
+<div id="toast" role="status"></div>
+<div id="hint">Press ? for controls · V for presenter view</div>
+
+<script type="application/json" id="deck-shell">null</script>
+<script>window.DECK_CONFIG={"id": "hp-lecture-10-student", "progress": "ecg", "totalMinutes": 180, "locale": "en-GB", "contentCount": true, "student": true};window.DECK_IMAGES={};</script>
+<script id="deck-engine-js">
+/* ==========================================================================
+   lecture-deck engine
+   - 1600x900 scaled stage, fragments, sections, progress motif, overview
+   - Presenter view (#presenter) synced with the audience window through
+     window.postMessage (popup opened with V) and BroadcastChannel (any other
+     window/tab of the same page)
+   - Tools: laser, spotlight, pen, word highlighter, zoom, black/white screen,
+     activity timer, pace clock
+   - Declarative widgets (data-toggle, data-tabs, data-stepper, data-sort,
+     data-count, bars, data-countdown) that sync automatically
+   Public API: window.DECK (see references/components.md, "Custom widgets")
+   ========================================================================== */
+(function(){
+'use strict';
+const CFG=Object.assign({id:document.title||'deck',progress:'line',totalMinutes:null},window.DECK_CONFIG||{});
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const W=1600,H=900;
+const STUDENT=!!CFG.student;
+const PRESENTER=!STUDENT&&/presenter/i.test(location.hash);
+const VIEW=((location.search.match(/[?&]view=(\w+)/)||[])[1]||'').toLowerCase();
+let READER=false,mnav=null;
+const stage=$('#stage'), viewport=$('#viewport');
+const slides=[...stage.children].filter(e=>e.classList.contains('slide'));
+const n=slides.length;
+/* ---------- slide sources (for editing) ----------
+   PRISTINE: each slide as shipped in this file. SRC: current source after
+   edits. DEL: slides marked for deletion (removed when saved). Edits are
+   autosaved in this browser and re-applied on load while the file is unchanged. */
+const PRISTINE=slides.map(s=>s.outerHTML), SRC=PRISTINE.slice(), DEL=new Set();
+function hashStr(s){let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)+s.length.toString(36)}
+const PHASH=hashStr(PRISTINE.join('\n')), EKEY='deck-edits:'+CFG.id;
+function parseSlide(h){const t=document.createElement('template');t.innerHTML=String(h).trim();const e=t.content.firstElementChild;return e&&e.classList.contains('slide')?e:null}
+let RESTORED=0,EDIT=false,edCur=-1;
+if(!STUDENT){let o=null;try{o=JSON.parse(store.get(EKEY)||'null')}catch(e){}
+  if(o&&o.h===PHASH){Object.keys(o.e||{}).forEach(k=>{const i=+k,h=o.e[k];if(i>=0&&i<n&&typeof h==='string'){const nw=parseSlide(h);if(nw){slides[i].replaceWith(nw);slides[i]=nw;SRC[i]=h;RESTORED++}}});
+    (o.d||[]).forEach(i=>{if(i>=0&&i<n){DEL.add(i);RESTORED++}})}}
+const skipped=i=>DEL.has(i)||slides[i].hasAttribute('data-hidden');
+let vis=[];function refreshVis(){vis=slides.map((s,i)=>i).filter(i=>!skipped(i));if(!vis.length)vis=[0]}
+refreshVis();
+const posOf=i=>{let k=0;while(k<vis.length-1&&vis[k]<i)k++;return k};
+const nextVis=i=>{for(let j=i+1;j<n;j++)if(!skipped(j))return j;return -1};
+const prevVis=i=>{for(let j=i-1;j>=0;j--)if(!skipped(j))return j;return -1};
+const numText=i=>skipped(i)?(DEL.has(i)?'deleted slide':'hidden slide'):(posOf(i)+1)+' / '+vis.length;
+/* config contentCount: the top-right counter numbers content slides only (dividers, data-nocount slides show nothing) */
+const counted=i=>!skipped(i)&&!slides[i].hasAttribute('data-nocount')&&!slides[i].classList.contains('divider');
+const topNum=i=>{if(!CFG.contentCount||skipped(i))return numText(i);if(!counted(i))return '';let k=0,t=0;vis.forEach(j=>{if(counted(j)){t++;if(j<=i)k++}});return k+' / '+t};
+const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const hooks={enter:[],render:[]};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=m=>{m=Math.max(0,m);return Math.floor(m/60)+':'+String(Math.floor(m%60)).padStart(2,'0')};
+
+/* ---------- images ---------- */
+const IMG=window.DECK_IMAGES||{};
+function loadImages(root){$$('img[data-img]',root||document).forEach(i=>{const u=IMG[i.dataset.img];if(u&&i.getAttribute('src')!==u){i.src=u;i.decoding='async'}})}
+loadImages();
+
+/* ---------- theme ---------- */
+const themeKey='deck-theme:'+CFG.id;
+const savedTheme=store.get(themeKey);if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+function isDark(){const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();const c=document.createElement('canvas').getContext('2d');c.fillStyle=bg;const h=c.fillStyle;if(!/^#/.test(h))return true;const v=parseInt(h.slice(1),16);return((v>>16&255)*.299+(v>>8&255)*.587+(v&255)*.114)<128}
+function setTheme(t,broadcast){document.documentElement.dataset.theme=t;store.set(themeKey,t);if(broadcast)send({t:'theme',v:t});redrawInk()}
+
+/* ---------- meta ---------- */
+const meta=[];
+function buildMeta(){let secName='',secAt=null;meta.length=0;
+  slides.forEach((s,i)=>{if(s.dataset.section!==undefined){secName=s.dataset.section;secAt=s.dataset.at!==undefined?+s.dataset.at:null}
+    const h=s.querySelector('h1,h2');meta.push({sec:secName,at:secAt,title:s.dataset.title||(h?h.textContent.replace(/\s+/g,' ').trim().slice(0,70):'Slide '+(i+1))})})}
+buildMeta();
+function sectionWindow(i){const m=meta[i];const nx=meta.slice(i).find(x=>x.sec!==m.sec);return[m.at,nx&&nx.at!=null?nx.at:(CFG.totalMinutes!=null?CFG.totalMinutes:null)]}
+
+/* ---------- engine-owned stage elements ---------- */
+const prog=document.createElement('div');prog.id='progress';prog.title='Click to jump';
+const ink=document.createElement('canvas');ink.id='ink';ink.width=W*2;ink.height=H*2;
+const laser=document.createElement('div');laser.id='laser';
+const spot=document.createElement('div');spot.id='spot';
+stage.append(prog,ink,spot,laser);
+const ictx=ink.getContext('2d');ictx.scale(2,2);ictx.lineCap='round';ictx.lineJoin='round';
+
+/* ---------- progress motif ---------- */
+/* positions are over the slides that will be shown (hidden/deleted skipped) */
+const x0=104, base=46;let pstep=0,secStarts=[];const X=k=>x0+k*pstep;
+let progressPath=null;
+function layoutProgress(){const m=vis.length;pstep=m>1?(W-208)/(m-1):0;
+  secStarts=vis.map((i,k)=>(k===0||meta[i].sec!==meta[vis[k-1]].sec)?k:-1).filter(k=>k>=0)}
+layoutProgress();
+function defaultPath(){
+  const style=CFG.progress||'line';let d=`M0 ${base} H${x0-6}`;
+  vis.forEach((s,i)=>{const x=X(i),sec=secStarts.includes(i)&&i>0;
+    if(style==='ecg'){d+=sec?` H${x-8} l3 5 l5 -38 l5 52 l4 -19 H${x+6}`:` H${x-5} l5 -7 l5 7`}
+    else if(style==='wave'){d+=` H${x-6} q6 ${sec?-26:-10} 12 0`}
+    else if(style==='steps'){d+=sec?` H${x} V${base-14} V${base}`:''}
+    else{d+=sec?` H${x-4} v-14 m8 0 v14`:''}});
+  return d+` H${W}`}
+function buildProgress(){if(CFG.progress==='none')return;const d=(progressPath||defaultPath)({X,n:vis.length,secStarts,base,W});
+  prog.innerHTML=`<svg viewBox="0 0 ${W} 80" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="progClip"><rect id="progRect" x="0" y="0" width="0" height="80"/></clipPath></defs><path id="progBase" d="${d}"/><path id="progDone" d="${d}" clip-path="url(#progClip)"/><circle id="progDot" cx="${x0}" cy="${base}" r="6"/></svg>`}
+if(CFG.progress!=='none')buildProgress();else prog.style.display='none';
+prog.addEventListener('click',e=>{const r=prog.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;go(vis[clamp(Math.round((x-x0)/(pstep||1)),0,vis.length-1)],false)});
+/* after slides are edited, hidden, deleted or restored */
+function relayout(){buildMeta();refreshVis();layoutProgress();buildProgress()}
+
+/* ---------- sync (postMessage + BroadcastChannel) ---------- */
+const ME=Math.random().toString(36).slice(2,10);let seq=0;const seen=new Set();
+const DID='deck:'+CFG.id;let peers=[];if(window.opener)peers.push(window.opener);
+let bc=null;try{bc=new BroadcastChannel(DID)}catch(e){}
+let linked=false;
+function send(m){if(STUDENT)return;m.deck=DID;m.from=ME;m.mid=ME+':'+(++seq);m.role=PRESENTER?'presenter':'audience';
+  peers=peers.filter(w=>w&&!w.closed);peers.forEach(w=>{try{w.postMessage(m,'*')}catch(e){}});
+  if(bc){try{bc.postMessage(m)}catch(e){}}}
+function recv(m){if(!m||m.deck!==DID||m.from===ME||seen.has(m.mid))return;seen.add(m.mid);
+  if(m.role!==(PRESENTER?'presenter':'audience')&&!linked){linked=true;pvLink()}
+  handle(m)}
+addEventListener('message',e=>recv(e.data));if(bc)bc.onmessage=e=>recv(e.data);
+
+/* ---------- state ---------- */
+let cur=0,step=0,prevCur=-1;
+const frags=i=>$$('.frag',slides[i]);
+function render(){
+  if(EDIT&&edCur!==cur)edSwitch();
+  slides.forEach((s,i)=>s.classList.toggle('active',i===cur));
+  frags(cur).forEach((f,k)=>f.classList.toggle('shown',k<step));
+  const m=meta[cur],p=posOf(cur);
+  $('#sectionLabel').textContent=(cur===0&&!slides[0].dataset.showSection)?'':m.sec;
+  $('#slideNum').textContent=topNum(cur);
+  stage.classList.toggle('ed-hidden',(EDIT||PRESENTER)&&!DEL.has(cur)&&slides[cur].hasAttribute('data-hidden'));
+  stage.classList.toggle('ed-deleted',(EDIT||PRESENTER)&&DEL.has(cur));
+  const rect=$('#progRect');if(rect)rect.setAttribute('width',X(p)+2);
+  const dot=$('#progDot');if(dot){dot.setAttribute('cx',X(p));if(cur!==prevCur){dot.classList.remove('beat');void dot.getBBox();dot.classList.add('beat')}}
+  if(cur!==prevCur){resetZoom(false);redrawInk();if(!EDIT)onEnter(slides[cur]);if(READER)try{window.scrollTo(0,0)}catch(e){};prevCur=cur}
+  if(mnav){mnav.querySelector('.num').textContent=numText(cur);mnav.querySelector('.sec').textContent=m.sec||'';
+    mnav.querySelector('.bar').style.width=((p+1)/vis.length*100)+'%';mnav.querySelector('[data-m=prev]').disabled=prevVis(cur)<0;mnav.querySelector('[data-m=next]').disabled=nextVis(cur)<0}
+  if(!PRESENTER){try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+  if(EDIT)edBarUpdate();
+  store.set('deck-slide:'+CFG.id,String(cur));
+  hud();if(PRESENTER)pvRender();hooks.render.forEach(f=>{try{f(cur,step)}catch(e){console.error(e)}})}
+/* per-slide history: fragment reveals and widget interactions, undone in reverse by Back */
+const hist={};
+function setState(i,s,broadcast){i=clamp(i|0,0,n-1);s=clamp(s|0,0,frags(i).length);
+  if(i===cur){const h=hist[i]||(hist[i]=[]);if(s===step+1)h.push({k:'frag'});else if(s<step){for(let d=step-s;d>0;d--){const j=h.map(x=>x.k).lastIndexOf('frag');if(j<0)break;h.splice(j,1)}}}
+  cur=i;step=s;
+  if(!clock.started&&!EDIT&&(i>0||s>0))clockStart(true);render();if(broadcast!==false)send({t:'go',i,s})}
+/* hidden and deleted slides are skipped when presenting; edit mode visits every slide */
+function next(){if(EDIT){if(cur<n-1)setState(cur+1,0);return}
+  if(READER){const j=nextVis(cur);if(j>=0)setState(j,frags(j).length);return}
+  if(step<frags(cur).length)setState(cur,step+1);else{const j=nextVis(cur);if(j>=0)setState(j,0)}}
+function prev(){if(EDIT){if(cur>0)setState(cur-1,0);return}
+  if(READER){const j=prevVis(cur);if(j>=0)setState(j,frags(j).length);return}const h=hist[cur];if(h&&h.length){const top=h[h.length-1];
+    if(top.k==='frag'){setState(cur,step-1);return}undoLast(cur);send({t:'undo',i:cur});return}
+  if(step>0)setState(cur,step-1);else{const j=prevVis(cur);if(j>=0)setState(j,frags(j).length)}}
+function go(i,all){setState(i,all?frags(clamp(i,0,n-1)).length:0)}
+/* whole-slide jumps (Shift+arrows, presenter buttons): skip the remaining reveals */
+/* show every fragment on the current slide at once */
+function revealAll(){if(!EDIT&&step<frags(cur).length)setState(cur,frags(cur).length)}
+function nextSlide(){const j=EDIT?(cur<n-1?cur+1:-1):nextVis(cur);if(j>=0)setState(j,0)}
+function prevSlide(){const j=EDIT?(cur>0?cur-1:-1):prevVis(cur);if(j>=0)setState(j,EDIT?0:frags(j).length)}
+
+/* ---------- lecture clock (shared) ---------- */
+const clock={started:false,acc:0,since:null};
+const elapsedMin=()=>(clock.acc+(clock.since?Date.now()-clock.since:0))/60000;
+function clockStart(broadcast){if(clock.since)return;clock.started=true;clock.since=Date.now();if(broadcast)sendClock();hud()}
+function clockPause(){if(!clock.since)return;clock.acc+=Date.now()-clock.since;clock.since=null;sendClock();hud()}
+function clockReset(){clock.acc=0;clock.since=clock.started?Date.now():null;sendClock();hud()}
+function sendClock(){send({t:'clock',c:{started:clock.started,acc:clock.acc,since:clock.since}})}
+function paceText(){const[a,b]=sectionWindow(cur);if(a==null)return{txt:'no plan',cls:''};
+  if(!clock.started)return{txt:`plan ${fmt(a)}–${b!=null?fmt(b):'?'}`,cls:''};const el=elapsedMin();
+  if(el<a-2)return{txt:`ahead (plan ${fmt(a)}–${b!=null?fmt(b):'?'})`,cls:'ahead'};
+  if(b!=null&&el>b+2)return{txt:`behind (plan ${fmt(a)}–${fmt(b)})`,cls:'behind'};
+  return{txt:`on pace (plan ${fmt(a)}–${b!=null?fmt(b):'?'})`,cls:''}}
+function hud(){const h=$('#hud');if(h.classList.contains('on')){const p=paceText();h.innerHTML=`${fmt(elapsedMin())} · <span class="${p.cls}">${p.txt}</span>`}
+  if(PRESENTER){$('#pvElapsed').textContent=fmt(elapsedMin());const p=paceText();const pe=$('#pvPace');pe.textContent=p.txt;pe.className=p.cls;
+    $('#pvClockToggle').textContent=clock.since?'Pause':(clock.started?'Resume':'Start')}}
+setInterval(hud,1000);
+
+/* ---------- fitting ---------- */
+function fitStage(st,box){const s=Math.min(box.clientWidth/W,box.clientHeight/H)||0.01;st.style.transform=`translate(-50%,-50%) scale(${s})`}
+function fit(){if(READER){stage.style.transform='';return}fitStage(stage,viewport);if(PRESENTER)fitStage($('#pvNextStage'),$('#pvNext'))}
+addEventListener('resize',fit);
+
+/* ---------- toast & badge ---------- */
+let toastT=null;function toast(msg,ms){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||3500)}
+const TOOL_NAMES={laser:'Laser pointer',spot:'Spotlight',pen:'Pen',hl:'Highlighter',zoom:'Zoom: click to magnify'};
+
+/* ---------- tools ---------- */
+let tool=null;
+function setTool(t,broadcast){if((READER||EDIT)&&t&&t!==tool)return;if(t===tool)t=null;tool=t;
+  ['laser','spot','pen','hl','zoom'].forEach(x=>document.body.classList.toggle('tool-'+x,tool===x));
+  laser.style.display='none';spot.style.display=tool==='spot'?'block':'none';if(tool==='spot')spotAt(null);
+  if(tool!=='zoom')resetZoom(false);
+  const b=$('#toolBadge');b.textContent=tool?TOOL_NAMES[tool]+(tool==='pen'?' (C: colour)':'')+' · Esc to stop':'';b.classList.toggle('on',!!tool&&!PRESENTER);
+  $$('#pvTools [data-tool]').forEach(x=>x.classList.toggle('on',x.dataset.tool===tool));
+  if(broadcast!==false)send({t:'tool',v:tool})}
+function toStage(e){const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
+function laserAt(p){if(!p){laser.style.display='none';return}laser.style.display='block';laser.style.transform=`translate(${p[0]}px,${p[1]}px)`}
+function spotAt(p){spot.style.background=p?`radial-gradient(circle 170px at ${p[0]}px ${p[1]}px, transparent 0 94%, rgba(0,0,0,.74) 100%)`:'rgba(0,0,0,.74)'}
+let ptrQueued=null,ptrRaf=0;
+function queuePtr(p){ptrQueued=p;if(!ptrRaf)ptrRaf=requestAnimationFrame(()=>{ptrRaf=0;send({t:'ptr',p:ptrQueued})})}
+stage.addEventListener('pointermove',e=>{if(tool==='laser'||tool==='spot'){const p=toStage(e);tool==='laser'?laserAt(p):spotAt(p);queuePtr(p)}});
+stage.addEventListener('pointerleave',()=>{if(tool==='laser'){laserAt(null);queuePtr(null)}});
+
+/* pen */
+const strokes={};let drawing=null,penIdx=0;
+function penColors(){const cs=getComputedStyle(document.documentElement);return['--pen','--cat1','--cat2','--cat3','--ink'].map(v=>cs.getPropertyValue(v).trim()).filter(Boolean)}
+function drawStroke(s){if(s.pts.length<1)return;ictx.strokeStyle=s.c;ictx.lineWidth=s.w;ictx.beginPath();ictx.moveTo(s.pts[0][0],s.pts[0][1]);
+  if(s.pts.length===1)ictx.lineTo(s.pts[0][0]+.1,s.pts[0][1]);for(let k=1;k<s.pts.length;k++)ictx.lineTo(s.pts[k][0],s.pts[k][1]);ictx.stroke()}
+function redrawInk(){ictx.clearRect(0,0,W,H);(strokes[cur]||[]).forEach(drawStroke)}
+function inkPoint(i,id,c,w,pt){const arr=strokes[i]||(strokes[i]=[]);let s=arr.find(x=>x.id===id);if(!s){s={id,c,w,pts:[]};arr.push(s)}s.pts.push(pt);
+  if(i===cur){const k=s.pts.length;if(k>1){ictx.strokeStyle=s.c;ictx.lineWidth=s.w;ictx.beginPath();ictx.moveTo(s.pts[k-2][0],s.pts[k-2][1]);ictx.lineTo(pt[0],pt[1]);ictx.stroke()}else drawStroke(s)}}
+ink.addEventListener('pointerdown',e=>{if(tool!=='pen')return;e.preventDefault();try{ink.setPointerCapture(e.pointerId)}catch(_){}
+  const c=penColors()[penIdx%Math.max(1,penColors().length)]||'#ff2a2a';drawing={id:ME+'-'+(++seq),c,w:5};const p=toStage(e);inkPoint(cur,drawing.id,c,5,p);send({t:'ink',i:cur,id:drawing.id,c,w:5,pt:p})});
+ink.addEventListener('pointermove',e=>{if(!drawing)return;const p=toStage(e);inkPoint(cur,drawing.id,drawing.c,drawing.w,p);send({t:'ink',i:cur,id:drawing.id,c:drawing.c,w:drawing.w,pt:p})});
+ink.addEventListener('pointerup',()=>{drawing=null});ink.addEventListener('pointercancel',()=>{drawing=null});
+
+/* word highlighter */
+const WORD=/[\p{L}\p{N}’'\-]/u;
+function caretAt(x,y){const r=stage.getBoundingClientRect(),s=r.width/W,cx=r.left+x*s,cy=r.top+y*s;
+  if(document.caretRangeFromPoint)return document.caretRangeFromPoint(cx,cy);
+  if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(cx,cy);if(!p)return null;const g=document.createRange();g.setStart(p.offsetNode,p.offset);g.collapse(true);return g}return null}
+function wordAt(x,y){const c=caretAt(x,y);if(!c)return null;const node=c.startContainer;if(!node||node.nodeType!==3||!slides[cur].contains(node))return null;
+  const t=node.data;let a=c.startOffset;if(!WORD.test(t[a]||'')&&WORD.test(t[a-1]||''))a--;if(!WORD.test(t[a]||''))return null;let b=a;
+  while(a>0&&WORD.test(t[a-1]))a--;while(b<t.length&&WORD.test(t[b]))b++;const r=document.createRange();r.setStart(node,a);r.setEnd(node,b);return r}
+function unwrap(m){const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()}
+function wrapRange(range){let root=range.commonAncestorContainer;if(root.nodeType===3)root=root.parentNode;
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>range.intersectsNode(t)&&t.data.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const jobs=[];while(tw.nextNode()){const t=tw.currentNode;let s=0,e=t.data.length;if(t===range.startContainer)s=range.startOffset;if(t===range.endContainer)e=range.endOffset;if(s<e&&!t.parentElement.closest('mark.hl'))jobs.push([t,s,e])}
+  jobs.forEach(([t,s,e])=>{let mid=t;if(s>0)mid=t.splitText(s);if(e-s<mid.data.length)mid.splitText(e-s);const mk=document.createElement('mark');mk.className='hl';mid.parentNode.insertBefore(mk,mid);mk.appendChild(mid)})}
+function highlight(a,b){const r1=wordAt(a[0],a[1]);if(!r1)return;
+  const inMark=r1.startContainer.parentElement&&r1.startContainer.parentElement.closest('mark.hl');
+  if(!b&&inMark){unwrap(inMark);return}
+  let range=r1;if(b){const r2=wordAt(b[0],b[1]);if(r2){range=document.createRange();
+    if(r1.compareBoundaryPoints(Range.START_TO_START,r2)<=0){range.setStart(r1.startContainer,r1.startOffset);range.setEnd(r2.endContainer,r2.endOffset)}
+    else{range.setStart(r2.startContainer,r2.startOffset);range.setEnd(r1.endContainer,r1.endOffset)}}}
+  wrapRange(range)}
+let hlDown=null;
+stage.addEventListener('pointerdown',e=>{if(tool==='hl'&&e.target.closest('.slide')){hlDown=toStage(e);e.preventDefault()}});
+stage.addEventListener('pointerup',e=>{if(tool!=='hl'||!hlDown)return;const up=toStage(e);const far=Math.hypot(up[0]-hlDown[0],up[1]-hlDown[1])>10;
+  const a=hlDown;hlDown=null;highlight(a,far?up:null);send({t:'hl',a,b:far?up:null})});
+
+/* zoom */
+let zoomed=null;
+function zoomAt(p,broadcast){const s=slides[cur];if(!p||zoomed){resetZoom(broadcast);return}zoomed=p;s.style.transformOrigin=`${p[0]}px ${p[1]}px`;s.style.transform='scale(2)';if(broadcast!==false)send({t:'zoom',p})}
+function resetZoom(broadcast){if(zoomed===null&&!slides.some(s=>s.style.transform))return;zoomed=null;slides.forEach(s=>{s.style.transform=''});if(broadcast!==false)send({t:'zoom',p:null})}
+
+function clearAnnotations(i,broadcast){strokes[i]=[];if(i===cur)redrawInk();$$('mark.hl',slides[i]).forEach(unwrap);if(broadcast!==false)send({t:'clear',i})}
+
+/* tool click interception (capture phase, before widgets and sync) */
+stage.addEventListener('click',e=>{if(!e.target.closest('.slide'))return;
+  if(tool==='hl'||tool==='pen'){e.stopPropagation();e.preventDefault();return}
+  if(tool==='zoom'){e.stopPropagation();e.preventDefault();zoomAt(toStage(e))}},true);
+
+/* ---------- screens ---------- */
+let screenMode='';
+function setScreen(v,broadcast){screenMode=screenMode===v?'':v;
+  if(!PRESENTER){$('#blank').classList.toggle('on',screenMode==='black');$('#whiteout').classList.toggle('on',screenMode==='white')}
+  $$('#pvTools [data-act="black"],#pvTools [data-act="white"]').forEach(b=>b.classList.toggle('on',b.dataset.act===screenMode));
+  if(PRESENTER){const ps=$('#pvScreen');ps.className=screenMode;ps.textContent=screenMode?`Audience screen is ${screenMode}. Press ${screenMode==='black'?'B':'W'} to show the slide again.`:''}
+  if(broadcast!==false)send({t:'screen',v:screenMode,abs:true})}
+$('#blank').addEventListener('click',()=>setScreen('black'));$('#whiteout').addEventListener('click',()=>setScreen('white'));
+
+/* ---------- activity timer ---------- */
+const tb=$('#timerBox');let tLeft=180,tInt=null;
+function tShow(){$('[data-timer-display]',tb).textContent=Math.floor(tLeft/60)+':'+String(tLeft%60).padStart(2,'0')}
+function setTimerVisible(v,broadcast){tb.classList.toggle('on',v);if(broadcast!==false)send({t:'ui',timer:v});$$('#pvTools [data-act="timer"]').forEach(b=>b.classList.toggle('on',v))}
+tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.timerSet){clearInterval(tInt);tInt=null;tLeft=+b.dataset.timerSet*60;tb.classList.remove('done');$('[data-timer-go]',tb).textContent='Start';tShow()}
+  else if(b.hasAttribute('data-timer-go')){if(tInt){clearInterval(tInt);tInt=null;b.textContent='Start';return}b.textContent='Pause';
+    tInt=setInterval(()=>{tLeft--;tShow();if(tLeft<=0){clearInterval(tInt);tInt=null;tb.classList.add('done');b.textContent='Start'}},1000)}
+  else if(b.hasAttribute('data-timer-close'))setTimerVisible(false,false)});
+tShow();
+
+/* ---------- declarative widgets ---------- */
+/* initial state for widgets under root (run at load, and again for a slide whose source was replaced) */
+/* live boards: [data-board="key"] boxes the lecturer types into during class; mirrored to the
+   other window, kept in this browser, and written into the file when the deck is saved */
+const BKEYB='deck-boards:'+CFG.id;let BOARDS={};if(!STUDENT){try{BOARDS=JSON.parse(store.get(BKEYB)||'{}')||{}}catch(e){}}
+let boardT=null;
+function boardInput(b){const k=b.dataset.board;BOARDS[k]=b.innerHTML;$$('[data-board]',stage).forEach(x=>{if(x!==b&&x.dataset.board===k)x.innerHTML=b.innerHTML});
+  clearTimeout(boardT);boardT=setTimeout(()=>{store.set(BKEYB,JSON.stringify(BOARDS))},300);send({t:'board',k,h:b.innerHTML})}
+document.addEventListener('input',e=>{const b=e.target instanceof Element&&e.target.closest('[data-board]');if(b&&!applying)boardInput(b)});
+function initWidgets(root,editing){const all=sel=>[...(root.matches&&root.matches(sel)?[root]:[]),...$$(sel,root)];
+  all('[data-stepper] [data-step-item]').forEach(x=>{if(!x.hasAttribute('data-shown'))x.classList.add('hid')});
+  all('[data-tabs]').forEach(box=>{const want=box.dataset.tabs||'';const hasPane=$$('[data-pane]',box).some(p=>p.dataset.pane===want);
+    const first=$$('[data-tab]',box)[0];const def=hasPane?want:(first?first.dataset.tab:null);tabInit.set(box,def);if(def!==null)selectTab(box,def,false)});
+  all('[data-board]').forEach(b=>{if(STUDENT){b.removeAttribute('contenteditable');return}b.setAttribute('contenteditable','true');b.setAttribute('spellcheck','true');
+    const k=b.dataset.board;if(BOARDS[k]!=null&&b.innerHTML!==BOARDS[k])b.innerHTML=BOARDS[k]});
+  if(!editing)all('[data-countdown]').forEach(b=>{const d=$('[data-cd-display]',b),s=+b.dataset.countdown||600;if(d)d.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')})}
+const SNAP_SEL='[data-toggle],[data-tab],[data-pane],[data-tabs],[data-step-item],.sort-item,[data-toggle-class],[data-scope],[data-stepper],[data-sort],input[type=range]';
+function snapshot(slide){return[slide,...$$(SNAP_SEL,slide)].map(el=>({el,cls:el.getAttribute('class'),hid:el.hasAttribute('hidden'),c:el.getAttribute('data-c'),dial:el.style?el.style.getPropertyValue('--dial'):'',v:el.tagName==='INPUT'?el.value:null}))}
+function restore(snap){snap.forEach(o=>{const el=o.el;if(o.cls===null)el.removeAttribute('class');else el.setAttribute('class',o.cls);
+  if(o.hid)el.setAttribute('hidden','');else el.removeAttribute('hidden');
+  if(o.c===null)el.removeAttribute('data-c');else el.setAttribute('data-c',o.c);
+  if(el.style){if(o.dial)el.style.setProperty('--dial',o.dial);else el.style.removeProperty('--dial')}
+  if(o.v!==null&&el.value!==o.v){el.value=o.v;el.dispatchEvent(new Event('input',{bubbles:true}))}})}
+function recordUndo(target){const sl=target.closest&&target.closest('.slide');if(!sl||!sl.closest('#stage'))return;const i=slides.indexOf(sl);if(i<0)return;
+  (hist[i]||(hist[i]=[])).push({k:'snap',s:snapshot(sl)})}
+function undoLast(i){const h=hist[i];if(!h)return;for(let j=h.length-1;j>=0;j--){if(h[j].k!=='frag'){const e=h.splice(j,1)[0];if(e.k==='snap')restore(e.s);else if(e.k==='fn'){try{e.f()}catch(err){console.error(err)}}return}}}
+function resetSlide(i,broadcast){const h=hist[i];if(!h)return;const snaps=h.filter(e=>e.k!=='frag');if(!snaps.length)return;
+  for(let j=snaps.length-1;j>=0;j--){const e=snaps[j];if(e.k==='snap')restore(e.s);else{try{e.f()}catch(err){}}}
+  hist[i]=h.filter(e=>e.k==='frag');if(broadcast!==false)send({t:'reset',i});toast('Slide reset',1200)}
+function selectTab(box,key,user){$$('[data-tab]',box).forEach(b=>{if(b.closest('[data-tabs]')===box)b.classList.toggle('on',b.dataset.tab===key)});
+  $$('[data-pane]',box).forEach(p=>{if(p.closest('[data-tabs]')!==box)return;if(p.dataset.pane===key)p.removeAttribute('hidden');else p.setAttribute('hidden','')});
+  const btn=$$('[data-tab]',box).find(b=>b.dataset.tab===key);if(btn&&btn.dataset.dial!==undefined)box.style.setProperty('--dial',btn.dataset.dial+'%');
+  if(user)box.classList.add('has-sel');loadImages(box)}
+const tabInit=new WeakMap();
+/* clicking the selected tab again returns the widget to its initial state */
+function clickTab(box,key){const btn=$$('[data-tab]',box).find(b=>b.dataset.tab===key&&b.closest('[data-tabs]')===box);
+  if(btn&&btn.classList.contains('on')&&box.classList.contains('has-sel')){const init=tabInit.get(box);if(init!==null&&init!==undefined)selectTab(box,init,false);box.classList.remove('has-sel');return}
+  selectTab(box,key,true)}
+const cdState=new WeakMap();
+function startCountdown(box){if(cdState.get(box))return;let left=+box.dataset.countdown||600;const d=$('[data-cd-display]',box);
+  const iv=setInterval(()=>{left--;if(d)d.textContent=Math.floor(Math.max(0,left)/60)+':'+String(Math.max(0,left)%60).padStart(2,'0');if(left<=0){clearInterval(iv);box.classList.add('done')}},1000);cdState.set(box,iv);
+  const btn=$('[data-cd-start]',box);if(btn)btn.textContent='Running'}
+initWidgets(stage);
+const WIDGET_SEL='[data-tab],[data-sort-reveal],[data-sort-reset],.sort-item,[data-step],[data-toggle-class],[data-toggle]';
+document.addEventListener('click',e=>{const t=e.target;if(!(t instanceof Element))return;
+  /* edit mode: clicks place the text cursor; Alt+click still works the widget so hidden parts can be edited */
+  if(EDIT&&t.closest('#stage .slide')){if(!e.altKey)return;const fl=t.closest('.flip');if(fl){fl.classList.toggle('ed-open');return}}
+  if(t.closest(WIDGET_SEL))recordUndo(t);
+  const tab=t.closest('[data-tab]');if(tab){const box=tab.closest('[data-tabs]');if(box){clickTab(box,tab.dataset.tab);return}}
+  const sr=t.closest('[data-sort-reveal]');if(sr){$$('.sort-item',sr.closest('[data-sort]')).forEach(x=>x.dataset.c=x.dataset.answer||'');return}
+  const sx=t.closest('[data-sort-reset]');if(sx){$$('.sort-item',sx.closest('[data-sort]')).forEach(x=>x.dataset.c='');return}
+  const si=t.closest('.sort-item');if(si){const box=si.closest('[data-sort]');const cats=((box&&box.dataset.sort)||'1,2,3').split(',').map(s=>s.trim());
+    const k=cats.indexOf(si.dataset.c||'');si.dataset.c=k<0?cats[0]:(k+1<cats.length?cats[k+1]:'');return}
+  const st=t.closest('[data-step]');if(st){const box=st.closest('[data-stepper]');if(!box)return;const items=$$('[data-step-item]',box);const hid=items.filter(x=>x.classList.contains('hid'));
+    if(st.dataset.step==='next'){if(hid[0])hid[0].classList.remove('hid')}else if(st.dataset.step==='all')hid.forEach(x=>x.classList.remove('hid'));else items.forEach(x=>x.classList.add('hid'));return}
+  const ct=t.closest('[data-toggle-class]');if(ct){const scope=ct.closest('[data-scope]')||ct.closest('.slide');if(scope)scope.classList.toggle(ct.dataset.toggleClass);ct.classList.toggle('on');return}
+  const cd=t.closest('[data-cd-start]');if(cd){startCountdown(cd.closest('[data-countdown]'));return}
+  const tg=t.closest('[data-toggle]');if(tg){tg.classList.toggle('open');return}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=document.activeElement;if(f&&f.matches&&f.matches('[data-toggle]:not(button),[data-tab]:not(button)')){e.preventDefault();f.click()}}});
+
+document.addEventListener('pointerdown',e=>{const t=e.target;if(t instanceof Element&&t.matches('input[type=range]')){recordUndo(t);const o=pathOf(t);if(o)send({t:'rec',o})}},true);
+/* on-enter animations */
+function onEnter(s){
+  $$('[data-count]',s).forEach(c=>{const target=+c.dataset.count,dec=+(c.dataset.dec||0),suf=c.dataset.suf||'',pre=c.dataset.pre||'';
+    const isYear=!dec&&target>1000&&target<2200&&c.dataset.year!==undefined;
+    const show=v=>c.textContent=pre+(isYear?String(Math.round(v)):v.toLocaleString(CFG.locale||undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec}))+suf;
+    if(reduce){show(target);return}const t0=performance.now(),dur=1400;
+    const tick=t=>{const p=Math.min(1,(t-t0)/dur);show(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+  $$('.bars',s).forEach(b=>{b.classList.remove('revealed');$$('.bar-fill',b).forEach(f=>f.style.width='0');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{b.classList.add('revealed');$$('.bar-fill',b).forEach(f=>f.style.width=(f.dataset.w||0)+'%')}))});
+  hooks.enter.forEach(f=>{try{f(s,slides.indexOf(s))}catch(e){console.error(e)}})}
+
+/* ---------- click & input sync ---------- */
+let applying=false;
+function pathOf(el){const root=el.closest('[data-sync-root]');if(!root)return null;const p=[];let e=el;
+  while(e&&e!==root){const par=e.parentElement;if(!par)return null;p.unshift([...par.children].indexOf(e));e=par}return{r:root.dataset.syncRoot,p}}
+function fromPath(o){let e=document.querySelector(`[data-sync-root="${o.r}"]`);for(const k of o.p){if(!e)return null;e=e.children[k]}return e}
+document.addEventListener('click',e=>{if(applying||EDIT||!(e.target instanceof Element))return;
+  if(e.target.closest('#progress')||(e.target.closest('#pv')&&!e.target.closest('#viewport')))return;
+  if((tool==='hl'||tool==='pen'||tool==='zoom')&&e.target.closest('#stage .slide'))return;
+  const o=pathOf(e.target);if(o)send({t:'click',o})},true);
+document.addEventListener('input',e=>{if(applying||EDIT||!(e.target instanceof Element)||e.target.closest('[data-board]'))return;const o=pathOf(e.target);if(o)send({t:'input',o,v:e.target.value})},true);
+
+/* ---------- message handling ---------- */
+function handle(m){switch(m.t){
+  case 'hello':send({t:'state',i:cur,s:step,tool,screen:screenMode,timer:tb.classList.contains('on'),c:{started:clock.started,acc:clock.acc,since:clock.since}});break;
+  case 'state':setState(m.i,m.s,false);if(m.c)Object.assign(clock,m.c);if((m.tool||null)!==tool)setTool(m.tool||null,false);
+    if(m.screen!==undefined&&m.screen!==screenMode){screenMode='';if(m.screen)setScreen(m.screen,false)}setTimerVisible(!!m.timer,false);break;
+  case 'go':setState(m.i,m.s,false);break;
+  case 'clock':Object.assign(clock,m.c);hud();break;
+  case 'tool':if((m.v||null)!==tool)setTool(m.v||null,false);break;
+  case 'ptr':if(tool==='laser')laserAt(m.p);else if(tool==='spot')spotAt(m.p);break;
+  case 'ink':inkPoint(m.i,m.id,m.c,m.w,m.pt);break;
+  case 'hl':highlight(m.a,m.b);break;
+  case 'zoom':if(m.p){zoomed=null;zoomAt(m.p,false)}else resetZoom(false);break;
+  case 'clear':clearAnnotations(m.i,false);break;
+  case 'undo':undoLast(m.i);break;
+  case 'rec':{const el=fromPath(m.o);if(el)recordUndo(el);break}
+  case 'reset':resetSlide(m.i,false);break;
+  case 'screen':if(m.v!==screenMode){screenMode='';if(m.v)setScreen(m.v,false);else setScreen('',false)}break;
+  case 'ui':setTimerVisible(!!m.timer,false);break;
+  case 'theme':setTheme(m.v,false);break;
+  case 'click':{const el=fromPath(m.o);if(el){applying=true;try{el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))}finally{applying=false}}break}
+  case 'slide':if(m.i>=0&&m.i<n&&typeof m.h==='string'){SRC[m.i]=m.h;replaceLive(m.i,EDIT&&edCur===m.i);relayout();render()}break;
+  case 'board':{BOARDS[m.k]=m.h;store.set(BKEYB,JSON.stringify(BOARDS));$$('[data-board]',stage).forEach(b=>{if(b.dataset.board===m.k&&b.innerHTML!==m.h&&document.activeElement!==b)b.innerHTML=m.h});break}
+  case 'reload':setTimeout(()=>location.reload(),150);break;
+  case 'del':DEL.clear();(m.d||[]).forEach(x=>DEL.add(x));relayout();render();break;
+  case 'input':{const el=fromPath(m.o);if(el){applying=true;try{el.value=m.v;el.dispatchEvent(new Event('input',{bubbles:true}))}finally{applying=false}}break}
+}}
+
+/* ---------- overview & help ---------- */
+function toggleOverview(){const o=$('#overview');if(o.classList.contains('on')){o.classList.remove('on');return}
+  let h='',last=null;meta.forEach((m,i)=>{if(m.sec!==last){if(last!==null)h+='</div>';h+=`<h4>${m.sec||'Slides'}${m.at!=null?` <span class="muted" style="font-size:15px;font-family:var(--body)">planned from ${fmt(m.at)}</span>`:''}</h4><div class="ovgrid">`;last=m.sec}
+    const sk=skipped(i),lab=DEL.has(i)?'deleted':'hidden';
+    h+=`<button type="button" data-i="${i}" class="${i===cur?'cur':''}${sk?' skip':''}"><span class="n">${sk?lab:posOf(i)+1}</span>${m.title.replace(/</g,'&lt;')}</button>`});h+='</div>';
+  $('#ovBody').innerHTML=h;$$('#ovBody button').forEach(b=>b.onclick=()=>{o.classList.remove('on');go(+b.dataset.i,false)});o.classList.add('on')}
+const KEYS=[['→ · Space · PgDn','Next step or slide'],['← · PgUp','Back: undo last click on this slide, hide last reveal, then previous slide'],['Home · End','First · last slide'],['Number + Enter','Go to slide'],['O','Overview of all slides'],
+  ['V','Open presenter view (second window for your laptop screen)'],['F','Fullscreen · Shift+F fullscreen on the other screen (Chrome/Edge)'],
+  ['L','Laser pointer'],['S','Spotlight'],['P','Pen · C changes colour'],['H','Highlighter: click a word, or drag across words'],['Z','Zoom: click a spot, click again to zoom out'],
+  ['E','Erase pen and highlights on this slide'],['B · W','Black · white screen'],['T','Activity timer'],['K','Pace clock on this screen'],['D','Light/dark'],['R','Reset this slide’s clicks (Back undoes one at a time)'],['Shift+E','Edit: change slide text and notes, hide or delete slides, save'],['Esc','Stop tool / close panel'],['Shift+→ · Shift+←','Next · previous slide, skipping reveals'],['A','Reveal everything on this slide'],['?','This help']];
+const KEYS_SHOWN=STUDENT?KEYS.filter(k=>!/presenter|Laser|Spotlight|Pen|Highlighter|Zoom|Erase|Black|pace|Activity timer|other screen|Edit:/i.test(k[1])):KEYS;
+$('#help').innerHTML=`<h2>Controls</h2><p class="muted" style="font-size:17px;max-width:none">${STUDENT?"On a phone: swipe, or use the arrows at the bottom. Tap the slide counter for the list of all slides.":"Everything also works from the presenter view; the two screens stay in sync."} Click anywhere to close.</p><div class="cols"><table>${KEYS_SHOWN.slice(0,Math.ceil(KEYS_SHOWN.length/2)).map(k=>`<tr><td><kbd>${k[0]}</kbd></td><td>${k[1]}</td></tr>`).join('')}</table><table>${KEYS_SHOWN.slice(Math.ceil(KEYS_SHOWN.length/2)).map(k=>`<tr><td><kbd>${k[0]}</kbd></td><td>${k[1]}</td></tr>`).join('')}</table></div>`;
+$('#help').addEventListener('click',()=>$('#help').classList.remove('on'));
+
+/* ---------- fullscreen & presenter window ---------- */
+function toggleFullscreen(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>toast('Fullscreen is blocked here. Open the deck in its own browser tab.'));else document.exitFullscreen()}catch(e){}}
+async function fullscreenOther(){try{if('getScreenDetails' in window){const sd=await window.getScreenDetails();const other=sd.screens.find(s=>s!==sd.currentScreen);
+  if(other){await document.documentElement.requestFullscreen({screen:other});return}toast('Only one screen detected. Connect the projector (extended display), then try again.');return}}catch(e){}
+  toast('Drag this window onto the projector screen, then press F.',5000)}
+function openPresenter(){if(PRESENTER||STUDENT||READER)return;const url=location.href.split('#')[0]+'#presenter';let w=null;
+  try{w=window.open(url,'presenter-'+DID.replace(/\W/g,''),'popup,width=1280,height=800')}catch(e){}
+  if(w){peers.push(w);toast('Presenter view opened. Keep it on your laptop; move this window to the projector and press F.',6000)}
+  else toast('The browser blocked the presenter window. Allow pop-ups for this page, or open this page in a new window and add #presenter to the address.',8000)}
+
+/* ---------- keyboard ---------- */
+let digits='',digitT=null;
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='s'||e.key==='S')&&!STUDENT){e.preventDefault();quickSave();return}
+  if(EDIT){const k=e.key;
+    if(k==='Escape'){e.preventDefault();const open=$$('.overlay.on').filter(o=>o.id!=='blank'&&o.id!=='whiteout');
+      if(open.length){open.forEach(o=>o.classList.remove('on'));return}
+      const a=document.activeElement;if(a&&a.isContentEditable){a.blur();try{getSelection().removeAllRanges()}catch(_){}return}editOff();return}}
+  if(e.target instanceof Element&&e.target.matches('input:not([type=range]),textarea,[contenteditable],[contenteditable] *'))return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  if(k==='E'&&!STUDENT){EDIT?editOff():editOn();return}
+  if(EDIT&&/^[bwtlsphzcekrBWTLSPHZCKR.]$/.test(k))return;
+  if(k==='Escape'){$$('.overlay').forEach(o=>{if(o.id!=='blank'&&o.id!=='whiteout')o.classList.remove('on')});if(screenMode)setScreen(screenMode);if(zoomed)resetZoom();if(tool)setTool(tool);return}
+  if(/^[0-9]$/.test(k)){digits+=k;clearTimeout(digitT);digitT=setTimeout(()=>digits='',2500);toast('Go to slide '+digits+'… (Enter)',2500);return}
+  if(k==='Enter'&&digits){e.preventDefault();const t=vis[+digits-1];if(t!==undefined)go(t,false);digits='';$('#toast').classList.remove('on');return}
+  if($('#overview').classList.contains('on')&&!['o','O'].includes(k))return;
+  if(e.shiftKey&&k==='ArrowRight'){e.preventDefault();nextSlide();return}
+  if(e.shiftKey&&k==='ArrowLeft'){e.preventDefault();prevSlide();return}
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){if(k===' '&&e.target instanceof Element&&e.target.closest('button,[role=button]'))return;e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home')go(vis[0],false);else if(k==='End')go(vis[vis.length-1],true);
+  else if(k==='f')toggleFullscreen();else if(k==='F')fullscreenOther();
+  else if(k==='o'||k==='O')toggleOverview();
+  else if(k==='b'||k==='B'||k==='.')setScreen('black');else if(k==='w'||k==='W')setScreen('white');
+  else if(k==='t'||k==='T')setTimerVisible(!tb.classList.contains('on'));
+  else if(k==='l'||k==='L')setTool('laser');else if(k==='s'||k==='S')setTool('spot');else if(k==='p'||k==='P')setTool('pen');
+  else if(k==='h'||k==='H')setTool('hl');else if(k==='z'||k==='Z')setTool('zoom');
+  else if(k==='c'||k==='C'){penIdx++;const c=penColors();toast('Pen colour '+((penIdx%Math.max(1,c.length))+1)+' of '+c.length,1200)}
+  else if(k==='e')clearAnnotations(cur);
+  else if(k==='k'||k==='K'){$('#hud').classList.toggle('on');hud()}
+  else if(k==='d'||k==='D')setTheme(isDark()?'light':'dark',true);
+  else if(k==='v'||k==='V')openPresenter();
+  else if(k==='r'||k==='R')resetSlide(cur);
+  else if(k==='a'||k==='A')revealAll();
+  else if(k==='?')$('#help').classList.toggle('on');
+});
+/* a swipe that starts inside something that scrolls sideways (a wide diagram or table on a phone) scrolls it, never changes slide */
+const inHScroll=el=>{for(;el&&el instanceof Element&&el!==document.body;el=el.parentElement){const cs=getComputedStyle(el);if((cs.overflowX==='auto'||cs.overflowX==='scroll')&&el.scrollWidth>el.clientWidth+2)return true}return false};
+let tx=null,ty=null;addEventListener('touchstart',e=>{tx=null;if(tool)return;const t=e.target;if(t instanceof Element&&(t.closest('input,.timeline,#overview,#mnav')||inHScroll(t)))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))(dx<0?next:prev)();tx=null});
+
+/* cursor auto-hide on the audience screen */
+let idleT=null;if(!PRESENTER)addEventListener('mousemove',()=>{document.body.classList.remove('hide-cursor');clearTimeout(idleT);idleT=setTimeout(()=>{if(!tool&&!EDIT)document.body.classList.add('hide-cursor')},2500)});
+setTimeout(()=>{const h=$('#hint');if(h)h.style.opacity=0},7000);
+
+/* ---------- presenter view ---------- */
+let notesSize=+(store.get('deck-notes-size')||20);
+function pvLink(){if(!PRESENTER)return;$('#pvLink').textContent=linked?'connected':'not connected: press V in the audience window, or open the deck there';}
+function pvRender(){
+  $('#pvSlide').textContent=numText(cur);$('#pvSection').textContent=meta[cur].sec||'';
+  fillNotes();
+  const fr=frags(cur).length,left=EDIT?0:fr-step,nx=EDIT?(cur<n-1?cur+1:-1):nextVis(cur);let src=null,lbl;
+  if(left>0){src=slides[cur];lbl=`This slide: ${left} more reveal${left>1?'s':''} before moving on`}
+  else if(nx>=0){src=slides[nx];lbl='Next: '+meta[nx].title+(skipped(nx)?(DEL.has(nx)?' (deleted)':' (hidden)'):'')}else lbl='End of deck';
+  $('#pvNextLbl').textContent=lbl;const box=$('#pvNextStage');box.innerHTML='';
+  if(src){const c=src.cloneNode(true);c.removeAttribute('id');$$('[id]',c).forEach(x=>x.removeAttribute('id'));c.classList.add('active');c.style.transform='';box.appendChild(c)}
+  fitStage(box,$('#pvNext'))}
+if(PRESENTER){document.body.classList.add('presenter');$('#pv').appendChild(viewport);{const ps=document.createElement('div');ps.id='pvScreen';viewport.appendChild(ps)}document.title='Presenter · '+document.title;
+  document.documentElement.style.setProperty('--notes-size',notesSize+'px');
+  $('#pvSmaller').onclick=()=>{notesSize=Math.max(12,notesSize-2);document.documentElement.style.setProperty('--notes-size',notesSize+'px');store.set('deck-notes-size',notesSize)};
+  $('#pvBigger').onclick=()=>{notesSize=Math.min(44,notesSize+2);document.documentElement.style.setProperty('--notes-size',notesSize+'px');store.set('deck-notes-size',notesSize)};
+  $('#pvClockToggle').onclick=()=>{clock.since?clockPause():(clock.started=true,clockStart(true))};$('#pvClockReset').onclick=clockReset;
+  $$('#pvTools [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+  $$('#pvTools [data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;if(a==='clear')clearAnnotations(cur);else if(a==='black'||a==='white')setScreen(a);
+    else if(a==='timer')setTimerVisible(!tb.classList.contains('on'));else if(a==='overview')toggleOverview();else if(a==='next')next();else if(a==='prev')prev();else if(a==='nextslide')nextSlide();else if(a==='revealall')revealAll();else if(a==='prevslide')prevSlide();else if(a==='edit')EDIT?editOff():editOn()});
+  const nowT=()=>{const d=new Date();$('#pvNow').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};nowT();setInterval(nowT,15000);
+  addEventListener('resize',()=>fitStage($('#pvNextStage'),$('#pvNext')));pvLink();
+  /* resizable layout: drag the bars between live slide / next slide / notes; remembered in this browser */
+  const LKEY='deck-pv-layout';let lay={};try{lay=JSON.parse(store.get(LKEY)||'{}')||{}}catch(e){}
+  const applyLay=()=>{const r=document.documentElement.style;lay.L?r.setProperty('--pvL',lay.L.toFixed(1)+'%'):r.removeProperty('--pvL');lay.N?r.setProperty('--pvN',lay.N.toFixed(1)+'%'):r.removeProperty('--pvN');fit()};
+  const saveLay=()=>store.set(LKEY,JSON.stringify(lay));applyLay();
+  [['#pvVSplit','L'],['#pvHSplit','N']].forEach(([sel,key])=>{const el=$(sel);if(!el)return;
+    const setFrom=(x,y)=>{const r=$('#pv').getBoundingClientRect();if(key==='L')lay.L=clamp((x-r.left-12)/(r.width-24)*100,25,82);else lay.N=clamp((r.bottom-12-y)/(r.height-24)*100,8,70);applyLay()};
+    el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('drag');document.body.classList.add('pv-dragging')});
+    el.addEventListener('pointermove',e=>{if(el.classList.contains('drag'))setFrom(e.clientX,e.clientY)});
+    const end=()=>{if(!el.classList.contains('drag'))return;el.classList.remove('drag');document.body.classList.remove('pv-dragging');saveLay()};
+    el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end);
+    el.addEventListener('dblclick',()=>{delete lay[key];applyLay();saveLay()});
+    el.addEventListener('keydown',e=>{const d={ArrowLeft:-2,ArrowUp:2,ArrowRight:2,ArrowDown:-2}[e.key];if(d===undefined)return;e.preventDefault();e.stopPropagation();
+      const now=key==='L'?(lay.L||$('#viewport').getBoundingClientRect().width/($('#pv').getBoundingClientRect().width-24)*100):(lay.N||$('#pvNotesWrap').getBoundingClientRect().height/($('#pv').getBoundingClientRect().height-24)*100);
+      if(key==='L')lay.L=clamp(now+(e.key==='ArrowLeft'||e.key==='ArrowRight'?d:0),25,82);else lay.N=clamp(now+(e.key==='ArrowUp'||e.key==='ArrowDown'?d:0),8,70);applyLay();saveLay()})});
+  $('#pvLayoutReset').onclick=()=>{lay={};applyLay();saveLay()};
+  /* collapsible tool buttons, remembered with the layout */
+  const tt=$('#pvToolsToggle');const setTools=c=>{document.body.classList.toggle('pv-tools-collapsed',c);tt.textContent=c?'▸ Show tools':'▾ Hide tools';lay.T=c?1:0;fit()};
+  setTools(!!lay.T);tt.onclick=()=>{setTools(!document.body.classList.contains('pv-tools-collapsed'));saveLay()}}
+
+/* ---------- editing (Shift+E, or Edit in the presenter view) ----------
+   The current slide becomes editable text; widgets show every part (Alt+click
+   still operates them). What gets stored is the slide's source with the edits,
+   never its live state: widget classes/attributes are put back to how they were
+   when the slide was opened for editing before it is serialised. */
+let edSnap=[],edBase='',edT=null,ART=null,DLS=null;
+function replaceLive(i,editable){const old=slides[i],nw=parseSlide(SRC[i]);if(!nw)return;
+  old.replaceWith(nw);slides[i]=nw;hist[i]=[];strokes[i]=[];if(i===cur)nw.classList.add('active');
+  if(editable){edSnap=[nw,...nw.querySelectorAll('*')].map(el=>[el,el.getAttribute('class'),el.getAttribute('hidden'),el.getAttribute('style')]);
+    initWidgets(nw,true);loadImages(nw);nw.setAttribute('contenteditable','true');nw.setAttribute('spellcheck','true');edBase=cleanHTML(nw)}
+  else{initWidgets(nw);loadImages(nw)}
+  if(READER){exitReader();enterReader()}}
+function cleanHTML(node){const now=edSnap.map(([el])=>[el,el.getAttribute('class'),el.getAttribute('hidden'),el.getAttribute('style')]);
+  const put=a=>a.forEach(([el,c,h,st])=>{if(!node.contains(el))return;c===null?el.removeAttribute('class'):el.setAttribute('class',c);h===null?el.removeAttribute('hidden'):el.setAttribute('hidden',h);st===null?el.removeAttribute('style'):el.setAttribute('style',st)});
+  put(edSnap);const c=node.cloneNode(true);put(now);
+  c.removeAttribute('contenteditable');c.removeAttribute('spellcheck');c.classList.remove('active');
+  c.querySelectorAll('img[data-img]').forEach(im=>{im.removeAttribute('src');im.removeAttribute('decoding')});
+  c.querySelectorAll('mark.hl').forEach(unwrap);
+  return c.outerHTML}
+function edSave(){const e={};SRC.forEach((h,i)=>{if(h!==PRISTINE[i])e[i]=h});const d=[...DEL];
+  if(!Object.keys(e).length&&!d.length)store.del(EKEY);else store.set(EKEY,JSON.stringify({h:PHASH,e,d}))}
+const changedCount=()=>SRC.filter((h,i)=>h!==PRISTINE[i]).length+[...DEL].filter(i=>SRC[i]===PRISTINE[i]).length;
+function edCommit(){clearTimeout(edT);edT=null;if(!EDIT||edCur<0)return;const h=cleanHTML(slides[edCur]);
+  if(h===edBase)return;edBase=h;SRC[edCur]=h;edSave();send({t:'slide',i:edCur,h});buildMeta();edBarUpdate()}
+function edDirty(){clearTimeout(edT);edT=setTimeout(edCommit,450);const s=$('#edStatus');if(s)s.textContent='Editing…'}
+function edSwitch(){if(edCur>=0&&edCur!==cur&&edCur<n){edCommit();replaceLive(edCur,false)}edCur=cur;replaceLive(cur,true);fillNotes()}
+/* speaker notes: the presenter's notes pane, or a panel under the slide in the main window */
+function notesEl(){return PRESENTER?$('#pvNotes'):$('#edNotes')}
+function fillNotes(){const el=notesEl();if(!el)return;const a=slides[cur].querySelector('aside.notes');
+  if(EDIT){el.innerHTML=a?a.innerHTML.trim():'';el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','true')}
+  else{el.removeAttribute('contenteditable');el.innerHTML=a?a.innerHTML:'<p class="none">No notes for this slide.</p>'}el.scrollTop=0}
+function notesInput(){const sl=slides[edCur];if(!sl)return;let a=sl.querySelector('aside.notes');
+  if(!a){a=document.createElement('aside');a.className='notes';sl.appendChild(a)}a.innerHTML=notesEl().innerHTML;edDirty()}
+document.addEventListener('input',e=>{if(!EDIT||!(e.target instanceof Element))return;
+  if(e.target.closest('#pvNotes,#edNotes'))notesInput();else if(slides[edCur]&&slides[edCur].contains(e.target))edDirty()});
+document.addEventListener('focusout',e=>{if(EDIT&&e.target instanceof Element&&e.target.closest('#stage .slide,#pvNotes,#edNotes'))edCommit()});
+/* paste as plain text so slide styling survives */
+document.addEventListener('paste',e=>{if(!(e.target instanceof Element)||!(EDIT?e.target.closest('[contenteditable]'):e.target.closest('[data-board]')))return;
+  e.preventDefault();const t=(e.clipboardData&&e.clipboardData.getData('text/plain'))||'';document.execCommand('insertText',false,t)});
+function editOn(){if(STUDENT||READER||EDIT)return;if(tool)setTool(tool);resetZoom();$$('.overlay.on').forEach(o=>{if(o.id!=='blank'&&o.id!=='whiteout')o.classList.remove('on')});
+  EDIT=true;edCur=-1;edUI();document.body.classList.add('editing');step=0;prevCur=-1;render();fit();
+  toast('Editing: click any text on the slide'+(PRESENTER?' or in the notes':' or in the notes panel')+'. Esc when done.',4500)}
+function editOff(){if(!EDIT)return;edCommit();const i=edCur;EDIT=false;edCur=-1;edSnap=[];document.body.classList.remove('editing');
+  if(i>=0)replaceLive(i,false);prevCur=-1;render();fillNotes();fit();$$('#pvTools [data-act="edit"]').forEach(b=>b.classList.remove('on'));
+  const c=changedCount();toast(c?`${c} slide${c>1?'s':''} changed. Kept in this browser; Shift+E then Save… to put them in the file.`:'No changes.',4500)}
+function edToggleHidden(){const sl=slides[edCur];if(!sl)return;sl.toggleAttribute('data-hidden');edCommit();relayout();render()}
+function edToggleDel(){if(edCur<0)return;DEL.has(edCur)?DEL.delete(edCur):DEL.add(edCur);edSave();send({t:'del',d:[...DEL]});relayout();render()}
+function edRevert(){if(edCur<0||SRC[edCur]===PRISTINE[edCur])return;SRC[edCur]=PRISTINE[edCur];replaceLive(edCur,true);edSave();send({t:'slide',i:edCur,h:SRC[edCur]});relayout();render();fillNotes()}
+function edUI(){if($('#edBar'))return;const bar=document.createElement('div');bar.id='edBar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Edit slides');
+  bar.innerHTML='<b>Editing</b><button type="button" data-ed="prev" title="Previous slide">‹</button><span id="edWhich"></span><button type="button" data-ed="next" title="Next slide">›</button>'+
+    '<button type="button" data-ed="hide"></button><button type="button" data-ed="del"></button><button type="button" data-ed="revert" title="Put this slide back as it is in the file">Undo my changes here</button>'+
+    '<span class="sp"></span><span id="edStatus"></span><button type="button" data-ed="save" class="pri">Save…</button><button type="button" data-ed="done">Done</button>';
+  document.body.appendChild(bar);
+  bar.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.ed;
+    if(a==='prev')prev();else if(a==='next')next();else if(a==='hide')edToggleHidden();else if(a==='del')edToggleDel();else if(a==='revert')edRevert();else if(a==='save')openSave();else if(a==='done')editOff()});
+  if(!PRESENTER){const w=document.createElement('div');w.id='edNotesWrap';w.innerHTML='<div class="lbl">Speaker notes for this slide (not shown to the audience)</div><div id="edNotes"></div>';document.body.appendChild(w)}
+  const sv=document.createElement('div');sv.className='overlay';sv.id='edSave';sv.innerHTML=`<div class="box" role="dialog" aria-label="Save changes">
+    <h2>Save your changes</h2><p id="edSum"></p>
+    <p class="note">Your edits are kept automatically in this browser on this computer, so they are still here next time you open this same file or link here. To keep them anywhere else, put them into the deck:</p>
+    <div class="acts">
+      <div class="act" data-row="fs"><button type="button" data-sv="fs" class="pri">Save to this file</button><span><span id="fsDesc"></span> <button type="button" data-sv="fspick" class="lnk">Choose a different file</button></span></div>
+      <div class="act" data-row="prev" style="display:none"><button type="button" data-sv="prev">Download previous version</button><span>The deck as it was before your last save to the file, in case you need to go back.</span></div>
+      <div class="act" data-row="link"><button type="button" data-sv="link" class="pri">Save to this link</button><span>Updates the deck at its link on Claude, for you and anyone you shared it with. The page reloads.</span></div>
+      <div class="act"><button type="button" data-sv="file">Download edited deck</button><span>An .html file with your changes built in. Use it in place of your old copy.</span></div>
+      <div class="act"><button type="button" data-sv="student">Download student copy</button><span>No speaker notes; hidden and deleted slides left out. Send this one to students.</span></div>
+      <div class="act"><button type="button" data-sv="discard" class="warn">Discard all changes</button><span>Back to the deck as it is in the file.</span></div>
+    </div><p id="edMsg" role="status"></p><p style="text-align:right;margin:0"><button type="button" data-sv="close">Close</button></p></div>`;
+  document.body.appendChild(sv);
+  sv.addEventListener('click',async e=>{if(e.target===sv){sv.classList.remove('on');return}const b=e.target.closest('button');if(!b)return;const a=b.dataset.sv;
+    if(a==='close')sv.classList.remove('on');else if(a==='link')saveLink();else if(a==='fs')saveToFile(false);else if(a==='fspick')saveToFile(true);else if(a==='prev')downloadPrevious();else if(a==='file')saveFile(false);else if(a==='student')saveFile(true);
+    else if(a==='discard'){if(b.dataset.armed){delete b.dataset.armed;b.textContent='Discard all changes';discardAll()}else{b.dataset.armed='1';b.textContent='Click again to discard';setTimeout(()=>{delete b.dataset.armed;b.textContent='Discard all changes'},4000)}}})}
+function edBarUpdate(){if(!$('#edBar'))return;const sl=slides[cur],hid=sl.hasAttribute('data-hidden'),del=DEL.has(cur);
+  $('#edWhich').textContent=`Slide ${cur+1} of ${n}`+(del?' · deleted':hid?' · hidden':'');
+  const hb=$('#edBar [data-ed=hide]');hb.textContent=hid?'Unhide slide':'Hide slide';hb.title=hid?'Show this slide when presenting again':'Keep the slide but skip it when presenting (and leave it out of student copies)';
+  const db=$('#edBar [data-ed=del]');db.textContent=del?'Restore slide':'Delete slide';db.title=del?'Keep this slide':'Removed from the deck when you save';
+  $('#edBar [data-ed=revert]').disabled=SRC[cur]===PRISTINE[cur];$('#edBar [data-ed=prev]').disabled=cur===0;$('#edBar [data-ed=next]').disabled=cur===n-1;
+  const c=changedCount();$('#edStatus').textContent=c?`${c} slide${c>1?'s':''} changed · kept in this browser`:'No changes yet';
+  $$('#pvTools [data-act="edit"]').forEach(b=>b.classList.toggle('on',EDIT));
+  if(sl.querySelector('.flip,[data-tabs],[data-toggle]')&&!edBarUpdate.tipped){edBarUpdate.tipped=1;setTimeout(()=>toast('Tip: Alt+click a card or tab to turn it over or switch it, then edit that side.',5000),600)}}
+/* the whole document is regenerated from the shell template the build embedded, never from the live page */
+function buildDoc(student){const te=$('#deck-shell');let tpl=null;try{tpl=te&&JSON.parse(te.textContent)}catch(e){}
+  if(typeof tpl!=='string')return null;edCommit();
+  const J=o=>JSON.stringify(o).replace(/</g,'\\u003c');const cfg=Object.assign({},window.DECK_CONFIG||{});
+  const withBoards=h=>{if(!/data-board/.test(h))return h;const el=parseSlide(h);if(!el)return h;
+    el.querySelectorAll('[data-board]').forEach(b=>{const k=b.dataset.board;if(BOARDS[k]!=null)b.innerHTML=BOARDS[k];b.removeAttribute('contenteditable');b.removeAttribute('spellcheck')});return el.outerHTML};
+  let parts=[];SRC.forEach((h0,i)=>{if(DEL.has(i))return;const h=withBoards(h0);if(!student){parts.push(h);return}const el=parseSlide(h);if(!el||el.hasAttribute('data-hidden'))return;
+    el.querySelectorAll('aside.notes').forEach(x=>x.remove());parts.push(el.outerHTML)});
+  if(student){cfg.student=true;cfg.id=(cfg.id||CFG.id)+'-student'}
+  const txt=id=>{const e=document.getElementById(id);return e?e.textContent.replace(/^\n/,'').replace(/\n$/,''):''};
+  const map={ENGINE_CSS:txt('deck-engine-css'),THEME_CSS:txt('deck-theme-css'),ENGINE_JS:txt('deck-engine-js'),DECK_JS:txt('deck-js'),
+    CONFIG_JSON:J(cfg),IMAGES_JSON:J(window.DECK_IMAGES||{}),SLIDES:parts.join('\n'),SHELL_JSON:student?'null':J(tpl)};
+  let out=tpl.replace(/\{\{(\w+)\}\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(map,k)?map[k]:m);
+  if(student)out=out.replace(/<title>([\s\S]*?)<\/title>/,(m,t)=>'<title>'+t+' (student copy)</title>');
+  return out}
+const fileName=student=>((document.title||'deck').replace(/^Presenter · /,'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()||'deck')+(student?'-student':'')+'.html';
+const edMsg=t=>{const m=$('#edMsg'),sv=$('#edSave');if(m)m.textContent=t;if(t&&!(sv&&sv.classList.contains('on')))toast(t,5000)};
+async function cap(name){try{if(window.claude&&typeof window.claude.use==='function')return await window.claude.use(name)}catch(e){}return null}
+function openSave(){edUI();edCommit();const sv=$('#edSave');const c=changedCount();
+  $('#edSum').textContent=c?`${c} slide${c>1?'s':''} changed`+(DEL.size?`, ${DEL.size} marked for deletion`:'')+(vis.length<n-DEL.size?`, ${n-DEL.size-vis.length} hidden`:'')+'.':'No changes yet. You can still download copies.';
+  edMsg('');const row=$('[data-row=link]',sv);row.style.display='none';sv.classList.add('on');
+  const fr=$('[data-row=fs]',sv);fr.style.display=FS_OK?'':'none';
+  if(FS_OK)linkedFile().then(h=>{$('#fsDesc',sv).textContent=h?`Writes your changes into ${h.name} on this computer. From now on Ctrl+S saves straight to it.`:'Writes your changes into the deck file on this computer. The first time, choose the .html file you opened; after that Ctrl+S saves straight to it.';$('[data-sv=fspick]',sv).style.display=h?'':'none'});
+  if(FS_OK)idbGet(BKEY).then(b=>{$('[data-row=prev]',sv).style.display=b?'':'none'});
+  if(!$('#deck-shell')||$('#deck-shell').textContent.trim()==='null'){edMsg('This file was built without the save feature. Rebuild it with the current lecture-deck engine to save edits into the file.');return}
+  if(!ART)ART=cap('artifact');ART.then(a=>{if(a&&!ART_RO)row.style.display=''})}
+let ART_RO=false;
+async function saveLink(){const html=buildDoc(false);if(!html){edMsg('Could not build the deck file.');return}const a=await ART;if(!a){edMsg('Saving to the link only works in the main deck window on Claude.');return}
+  edMsg('Saving…');try{await a.publish(html);edMsg('Saved. Reloading…')}
+  catch(err){const c=err&&err.code;
+    if(c==='conflict')edMsg('A newer version was saved somewhere else, so this page is reloading to it. Download your edited deck first if you need these changes.');
+    else if(c==='not_writer'||c==='not_granted'||c==='not_declared'||c==='consent_required'||c==='capability_disabled'){ART_RO=true;$('[data-row=link]').style.display='none';edMsg('This copy can’t be saved to its link from here. Use Download edited deck instead.')}
+    else if(c==='too_large')edMsg('The deck is too large to save to the link. Download it instead.');
+    else if(c==='rate_limited')edMsg('Saved too often in a short time. Wait a minute and try again.');
+    else edMsg('Saving failed ('+(c||'error')+'). Your edits are still kept in this browser; try again or download the deck.')}}
+async function saveFile(student){const html=buildDoc(student);if(!html){edMsg('Could not build the deck file.');return}await offerFile(fileName(student),html)}
+async function offerFile(name,html){
+  if(!DLS)DLS=cap('downloads');const d=await DLS;
+  if(d){try{await d.save({filename:name,data:html});edMsg('Downloaded '+name+'.');return}catch(err){if(err&&err.code==='declined'){edMsg('Download cancelled.');return}}}
+  try{const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));const l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);edMsg('Downloaded '+name+'.')}
+  catch(e){edMsg('This browser blocked the download.')}}
+/* ---------- save straight into the deck file (Chrome/Edge: File System Access) ----------
+   The first save asks for the deck's .html file once; the file handle is kept in
+   IndexedDB so later saves (Ctrl+S) write into it directly, after the browser's
+   one-click "allow editing" prompt each session. The file's previous contents are
+   kept as a backup that can be downloaded. Both windows reload afterwards, so the
+   page runs the file it just wrote. */
+const FS_OK=!STUDENT&&typeof window.showSaveFilePicker==='function';
+const HKEY='file:'+CFG.id, BKEY='backup:'+CFG.id;let fileH=null;
+function idb(){return new Promise((res,rej)=>{let r;try{r=indexedDB.open('lecture-deck',1)}catch(e){rej(e);return}r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbGet(k){try{const db=await idb();return await new Promise(res=>{const q=db.transaction('h').objectStore('h').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}}
+async function idbSet(k,v){try{const db=await idb();await new Promise(res=>{const t=db.transaction('h','readwrite');t.oncomplete=res;t.onerror=res;t.onabort=res;t.objectStore('h').put(v,k)})}catch(e){}}
+async function linkedFile(){if(!fileH)fileH=await idbGet(HKEY);return fileH}
+const deckFileName=()=>{let f='';try{f=decodeURIComponent(location.pathname.split('/').pop()||'')}catch(e){}return /\.html?$/i.test(f)?f:fileName(false)};
+async function pickFile(){let h;
+  try{h=await window.showSaveFilePicker({suggestedName:deckFileName(),types:[{description:'Lecture deck',accept:{'text/html':['.html','.htm']}}]})}
+  catch(e){if(e&&e.name!=='AbortError')edMsg('Could not open the file picker ('+e.name+').');return null}
+  let t='';try{const f=await h.getFile();t=f.size?await f.text():''}catch(e){}
+  if(t&&!t.includes('window.DECK_CONFIG')){edMsg('That file isn’t a lecture deck, so nothing was saved. Choose the deck’s own .html file.');return null}
+  if(t&&!t.includes('"id": "'+CFG.id+'"')&&!t.includes('"id":"'+CFG.id+'"')){edMsg('That file is a different deck, so nothing was saved. Choose '+deckFileName()+'.');return null}
+  fileH=h;await idbSet(HKEY,h);return h}
+async function saveToFile(repick){if(!FS_OK){openSave();return}const html=buildDoc(false);if(!html){edMsg('Could not build the deck file.');return}
+  let h=repick?null:await linkedFile();
+  if(h){try{if((await h.queryPermission({mode:'readwrite'}))!=='granted'&&(await h.requestPermission({mode:'readwrite'}))!=='granted'){edMsg('Editing the file wasn’t allowed, so nothing was saved. Your changes are still kept in this browser.');return}}catch(e){h=null}}
+  if(!h){h=await pickFile();if(!h)return}
+  edMsg('Saving to '+h.name+'…');
+  try{let old='';try{const f=await h.getFile();old=f.size?await f.text():''}catch(e){}
+    if(old&&old!==html)await idbSet(BKEY,old);
+    const w=await h.createWritable();await w.write(html);await w.close()}
+  catch(e){edMsg('Couldn’t write to '+h.name+' ('+(e&&e.name||'error')+'). Your changes are still kept in this browser; try Download edited deck instead.');return}
+  store.del(EKEY);edMsg('Saved to '+h.name+'. Reloading…');send({t:'reload'});setTimeout(()=>location.reload(),700)}
+async function quickSave(){edUI();if(EDIT)edCommit();
+  if(FS_OK&&await linkedFile()){if(!changedCount()){edMsg('No changes to save.');return}saveToFile(false);return}openSave()}
+async function downloadPrevious(){const b=await idbGet(BKEY);if(!b){edMsg('No previous version kept.');return}await offerFile(deckFileName().replace(/\.html?$/i,'')+'-previous.html',b)}
+function discardAll(){SRC.forEach((h,i)=>{if(h!==PRISTINE[i]){SRC[i]=PRISTINE[i];replaceLive(i,EDIT&&i===edCur);send({t:'slide',i,h:SRC[i]})}});
+  DEL.clear();send({t:'del',d:[]});store.del(EKEY);relayout();render();fillNotes();edMsg('All changes discarded.')}
+
+/* ---------- phone / reader mode ----------
+   Narrow or short screens get a reflowed, scrolling layout: one slide at a
+   time, stacked columns, phone-sized type, bottom navigation bar. Chosen
+   automatically; ?view=reader or ?view=slides forces a mode; config.mobile
+   "off" disables it. Font sizes are mapped from each element's own desktop
+   size so custom themes scale too. Every change is recorded and reverted
+   exactly when the screen becomes wide again. */
+function wantReader(){if(PRESENTER||CFG.mobile==='off'||VIEW==='slides')return false;if(VIEW==='reader')return true;return innerWidth<900||innerHeight<500}
+const fmap=px=>px<=29?Math.max(11.5,px*.6):17.4+(px-29)*.3;
+const RCH=[];
+function rset(el,prop,val,imp){RCH.push([el,prop,el.style.getPropertyValue(prop),el.style.getPropertyPriority(prop)]);el.style.setProperty(prop,val,imp?'important':'')}
+function tracksNeed(t){if(!t||t==='none')return 0;t=t.replace(/repeat\((\d+),\s*([^()]*(?:\([^()]*\))?[^()]*)\)/g,(m,c,v)=>Array(+c).fill(v.trim()).join(' '));
+  const tr=t.match(/(?:[\w.%-]+\([^()]*\)|[^\s()]+)/g)||[];if(tr.length<2)return 0;return tr.reduce((a,x)=>{const m=/^([\d.]+)px$/.exec(x);return a+(m?+m[1]:200)},0)}
+const NOGRID='.grid2,.grid3,.grid4,.rank-row,.bar-row,.quiz-item,.flip .inner';
+const NOFLEX='.row,.dial,.timeline,.timeline *,.continuum *,.card,.card *,.flip *,.quiz-item *,.rank-row *,.bar-row *,.fig';
+const INLINEISH='button,.btn,.tag,.sort-item,.pick,span,a,kbd,strong,em,img.thumb,label';
+function enterReader(){if(document.body.classList.contains('reader'))return;
+  const avail=Math.min(innerWidth,760)-32,k=clamp(innerWidth/400,1,1.3),jobs=[];
+  slides.forEach(s=>s.querySelectorAll('*').forEach(el=>{const tg=el.tagName.toLowerCase();if(el.closest('aside.notes'))return;if(el.closest('svg')&&tg!=='svg')return;
+    const cs=getComputedStyle(el);jobs.push([el,parseFloat(cs.fontSize),cs.display,cs.gridTemplateColumns,cs.flexDirection])}));
+  document.body.classList.add('reader');READER=true;
+  jobs.forEach(([el,fs,disp,gtc,fd])=>{const st=el.style;
+    if(fs&&el.tagName.toLowerCase()!=='svg')rset(el,'font-size',(fmap(fs)*k).toFixed(1)+'px');
+    if(st.position==='absolute'){rset(el,'position','static');['top','left','right','bottom'].forEach(p=>{if(st.getPropertyValue(p))rset(el,p,'')})}
+    if(parseFloat(st.marginTop)>28)rset(el,'margin-top','14px');
+    if(parseFloat(st.gap)>24)rset(el,'gap','14px');
+    if(parseFloat(st.minHeight)>120)rset(el,'min-height','0');
+    if(/grid/.test(disp)&&!el.matches(NOGRID)&&tracksNeed(gtc)>avail)rset(el,'grid-template-columns','minmax(0,1fr)',true);
+    if(/flex/.test(disp)&&fd==='row'&&!el.matches(NOFLEX)){const kids=[...el.children].filter(c=>!c.matches('aside.notes'));
+      if(kids.length>1){if(kids.every(c=>c.matches(INLINEISH)))rset(el,'flex-wrap','wrap');else{rset(el,'flex-direction','column',true);rset(el,'align-items','stretch',true)}}}});
+  if(!mnav){mnav=document.createElement('nav');mnav.id='mnav';mnav.setAttribute('aria-label','Slide navigation');
+    mnav.innerHTML='<i class="bar"></i><button type="button" data-m="prev" aria-label="Previous slide">‹</button><button type="button" data-m="mid" class="mid" aria-label="All slides"><span class="num"></span><span class="sec"></span></button><button type="button" data-m="next" aria-label="Next slide">›</button>';
+    document.body.appendChild(mnav);mnav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.m;if(a==='prev')prev();else if(a==='next')next();else toggleOverview()})}
+  if(tool)setTool(tool,false);stage.style.transform='';
+  if(step<frags(cur).length)step=frags(cur).length}
+function exitReader(){if(!document.body.classList.contains('reader'))return;
+  for(let i=RCH.length-1;i>=0;i--){const[el,p,v,pr]=RCH[i];if(v)el.style.setProperty(p,v,pr);else el.style.removeProperty(p)}RCH.length=0;
+  document.body.classList.remove('reader');READER=false;fit()}
+let lastRW=innerWidth;
+addEventListener('resize',()=>{const w=wantReader();
+  if(w!==READER){w?enterReader():exitReader();prevCur=-1;render()}
+  else if(READER&&Math.abs(innerWidth-lastRW)>80){exitReader();enterReader()}
+  lastRW=innerWidth});
+if(STUDENT){const h=$('#hint');if(h)h.textContent='Arrow keys or swipe to move · ? for controls'}
+
+/* ---------- start ---------- */
+if(wantReader())enterReader();
+fit();
+let startIdx=0;const hn=parseInt((location.hash||'').replace('#',''),10);
+if(!PRESENTER&&!isNaN(hn)&&hn>=1&&hn<=n)startIdx=hn-1;
+else if(STUDENT){const sv=+(store.get('deck-slide:'+CFG.id)||0);if(sv>0&&sv<n){startIdx=sv;setTimeout(()=>toast('Picked up where you left off: slide '+(sv+1)+'. Tap the counter for all slides.',3500),400)}}
+cur=startIdx;step=READER?frags(cur).length:0;prevCur=-1;render();
+send({t:'hello'});
+requestAnimationFrame(fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+
+window.DECK={go:(i,all)=>go(i,all),next,prev,get index(){return cur},get step(){return step},slides,meta,
+  onEnter:f=>hooks.enter.push(f),onRender:f=>hooks.render.push(f),loadImages,toast,pushUndo:f=>{(hist[cur]||(hist[cur]=[])).push({k:'fn',f})},resetSlide:i=>resetSlide(i==null?cur:i),
+  setProgressPath:f=>{progressPath=f;buildProgress();render()},config:CFG,presenter:PRESENTER,get reader(){return READER},student:STUDENT};
+})();
+
+</script>
+<script id="deck-js">
+
+</script>
+</body>
+</html>
